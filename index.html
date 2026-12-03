@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>D.PEDRO SOLUÇÕES — Tecnologia, Segurança & Energia</title>
+<meta name="description" content="Loja online, KanawaSoft ERP, segurança eletrónica, energia solar e muito mais em Angola.">
+<meta name="theme-color" content="#1e3a8a">
+<meta property="og:title" content="D.PEDRO SOLUÇÕES">
+<meta property="og:description" content="Tecnologia, Segurança & Energia + KanawaSoft ERP">
+<meta property="og:image" content="assets/produtos/1.png">
+<link rel="icon" href="assets/produtos/1.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" media="print" onload="this.media='all'">
+<style>
+/* ============ RESET E VARIÁVEIS ============ */
+:root{
+  --primary-dark:#0f172a; --primary:#1e3a8a; --primary-light:#2563eb;
+  --gold:#fbbf24; --success:#10b981; --warning:#f59e0b; --danger:#ef4444;
+  --bg:#f0f4f8; --card:#ffffff; --text:#1e293b; --text-muted:#64748b;
+  --border:#e2e8f0; --radius:1rem; --radius-lg:1.5rem;
+  --shadow:0 4px 12px rgba(0,0,0,.05); --shadow-lg:0 20px 40px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;overflow-x:hidden;}
+
+/* ============ HEADER RESPONSIVO (auto-size) ============ */
+.top-bar{background:rgba(15,23,42,.95);backdrop-filter:blur(10px);color:#fff;padding:.5rem clamp(1rem,3vw,5%);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;font-size:.85rem;border-bottom:2px solid var(--primary-light);}
+.top-bar span{margin-right:1rem;white-space:nowrap;}
+.top-bar i{color:#60a5fa;width:1.1rem;}
+.top-bar a{color:#cbd5e1;margin-left:.8rem;text-decoration:none;transition:.2s;}
+.top-bar a:hover{color:var(--gold);}
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:.6rem clamp(1rem,3vw,5%);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;box-shadow:var(--shadow);position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--border);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo img{width:44px;height:44px;border-radius:10px;object-fit:cover;}
+.logo-text{font-weight:700;font-size:clamp(1rem,2vw,1.3rem);color:var(--primary-dark);line-height:1.2;}
+.logo-text small{display:block;font-size:.6rem;font-weight:400;color:var(--text-muted);}
+.nav-menu{display:flex;align-items:center;gap:.2rem;list-style:none;flex-wrap:wrap;}
+.nav-menu > li > a{display:flex;align-items:center;gap:.35rem;padding:.5rem .85rem;border-radius:40px;text-decoration:none;color:var(--text);font-weight:500;font-size:.88rem;transition:.2s;cursor:pointer;background:none;border:none;font-family:inherit;white-space:nowrap;}
+.nav-menu > li > a:hover,.nav-menu > li > a.active{background:rgba(37,99,235,.12);color:var(--primary-light);}
+.nav-cart{position:relative;}
+.cart-count{background:var(--danger);color:#fff;font-size:.7rem;font-weight:700;padding:.1rem .45rem;border-radius:20px;min-width:18px;text-align:center;display:none;}
+.btn-app{background:var(--primary)!important;color:#fff!important;padding:.5rem 1rem!important;}
+.btn-app:hover{background:#1d4ed8!important;transform:translateY(-1px);}
+.menu-toggle{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text);}
+
+/* ============ CONTAINER / TÍTULOS ============ */
+.container{max-width:1280px;margin:0 auto;padding:0 clamp(1rem,3vw,5%);}
+.section-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:600;margin:2rem 0 1.2rem;color:var(--primary-dark);display:flex;align-items:center;gap:.6rem;}
+.section-title i{color:var(--primary-light);background:rgba(37,99,235,.1);padding:.5rem;border-radius:50%;}
+.section-subtitle{color:var(--text-muted);margin-bottom:1.2rem;}
+
+/* ============ PÁGINAS SPA ============ */
+.page{display:none;animation:fadeIn .35s;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============ HERO ============ */
+.hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:clamp(2.5rem,6vw,4rem) clamp(1rem,3vw,5%);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url('assets/produtos/1.png') center/cover;opacity:.15;}
+.hero-content{position:relative;z-index:1;max-width:700px;}
+.hero-badge{background:rgba(255,255,255,.15);padding:.4rem 1.2rem;border-radius:40px;display:inline-block;font-size:.85rem;margin-bottom:1rem;border:1px solid rgba(255,255,255,.2);}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;line-height:1.1;margin-bottom:1rem;}
+.hero h1 span{color:var(--gold);}
+.hero p{font-size:clamp(1rem,2vw,1.15rem);opacity:.9;margin-bottom:1.5rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+
+/* ============ BOTÕES ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.6rem;border-radius:40px;font-weight:600;font-size:.92rem;cursor:pointer;transition:.2s;border:none;text-decoration:none;font-family:inherit;line-height:1.2;}
+.btn-primary{background:var(--primary-light);color:#fff;}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);}
+.btn-success{background:var(--success);color:#fff;}
+.btn-success:hover{background:#059669;transform:translateY(-2px);}
+.btn-warning{background:var(--gold);color:#0f172a;}
+.btn-warning:hover{background:#e0a800;transform:translateY(-2px);}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-danger:hover{background:#dc2626;}
+.btn-block{width:100%;}
+.btn-lg{padding:.95rem 2rem;font-size:1rem;}
+.btn-icon-sm{width:32px;height:32px;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.2s;margin:0 2px;font-size:.85rem;}
+.btn-icon-sm:hover{transform:scale(1.1);}
+
+/* ============ MÉTRICAS ============ */
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin:1.5rem 0;}
+.metric-card{background:var(--card);padding:1.2rem;border-radius:var(--radius);box-shadow:var(--shadow);border-left:5px solid var(--primary-light);text-align:center;}
+.metric-card .label{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;}
+.metric-card .value{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--primary-light);line-height:1.1;}
+
+/* ============ CARDS ============ */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin:1.2rem 0;}
+.card{background:var(--card);border-radius:var(--radius-lg);padding:1.5rem;border:1px solid var(--border);transition:.25s;box-shadow:var(--shadow);}
+.card:hover{border-color:var(--primary-light);box-shadow:0 12px 32px rgba(37,99,235,.1);transform:translateY(-3px);}
+.card h3{margin-bottom:.5rem;color:var(--primary-dark);font-size:1.1rem;}
+.card p{color:var(--text-muted);font-size:.9rem;line-height:1.6;}
+.info-card-icon{width:56px;height:56px;background:rgba(37,99,235,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--primary-light);margin-bottom:.8rem;}
+
+/* ============ LOJA ============ */
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.8rem;margin:1rem 0;}
+.category-card{background:var(--card);border-radius:var(--radius);padding:1rem .6rem;text-align:center;cursor:pointer;border:2px solid var(--border);transition:.2s;}
+.category-card:hover{border-color:var(--primary-light);transform:translateY(-2px);}
+.category-card.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.category-card i{font-size:1.4rem;margin-bottom:.3rem;display:block;}
+.category-card span{font-size:.8rem;font-weight:600;}
+.filters{display:flex;gap:.8rem;flex-wrap:wrap;margin:1rem 0;align-items:center;}
+.search-box{flex:1;min-width:200px;position:relative;}
+.search-box i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-muted);}
+.search-box input{width:100%;padding:.7rem 1rem .7rem 2.6rem;border:1px solid var(--border);border-radius:40px;font-family:inherit;font-size:.9rem;background:var(--card);}
+.sort-select{padding:.7rem 1rem;border:1px solid var(--border);border-radius:40px;font-family:inherit;background:var(--card);cursor:pointer;font-size:.88rem;}
+.btn-ofertas{background:var(--gold);color:#0f172a;border:none;padding:.7rem 1.2rem;border-radius:40px;font-weight:700;cursor:pointer;transition:.2s;font-size:.85rem;}
+.btn-ofertas:hover,.btn-ofertas.active{background:#e0a800;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem;margin:1.2rem 0;}
+.product-card{background:var(--card);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);transition:.25s;border:1px solid var(--border);display:flex;flex-direction:column;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1);border-color:var(--primary-light);}
+.product-image{position:relative;aspect-ratio:1;background:#f8fafc;overflow:hidden;cursor:pointer;}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+.product-card:hover .product-image img{transform:scale(1.06);}
+.product-badge{position:absolute;top:.5rem;left:.5rem;padding:.25rem .6rem;border-radius:20px;font-size:.68rem;font-weight:700;color:#fff;z-index:2;}
+.product-badge.promo{background:var(--danger);}
+.product-badge.out{background:#64748b;}
+.product-info{padding:.9rem;display:flex;flex-direction:column;flex:1;}
+.product-cat{font-size:.68rem;color:var(--primary-light);font-weight:700;text-transform:uppercase;margin-bottom:.3rem;}
+.product-name{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.3rem;cursor:pointer;line-height:1.3;}
+.product-name:hover{color:var(--primary-light);}
+.product-specs{font-size:.75rem;color:var(--text-muted);margin-bottom:.5rem;flex:1;line-height:1.3;}
+.product-price{display:flex;align-items:baseline;gap:.4rem;margin-bottom:.4rem;}
+.product-price .current{font-size:1.05rem;font-weight:800;color:var(--success);}
+.product-price .old{font-size:.75rem;color:var(--text-muted);text-decoration:line-through;}
+.product-stock{font-size:.75rem;margin-bottom:.6rem;}
+.product-stock.in{color:var(--success);}
+.product-stock.out{color:var(--danger);}
+.product-actions{display:flex;gap:.4rem;}
+.btn-add-cart{flex:1;background:var(--primary-light);color:#fff;border:none;padding:.55rem;border-radius:40px;font-weight:600;font-size:.82rem;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:.3rem;}
+.btn-add-cart:hover:not(:disabled){background:#1d4ed8;}
+.btn-add-cart:disabled{background:#94a3b8;cursor:not-allowed;}
+.btn-view{background:#f1f5f9;color:var(--text);border:none;padding:.55rem .7rem;border-radius:40px;cursor:pointer;transition:.2s;font-size:.85rem;}
+.btn-view:hover{background:var(--primary-light);color:#fff;}
+
+/* ============ CARRINHO ============ */
+.cart-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:1900;opacity:0;visibility:hidden;transition:.3s;}
+.cart-backdrop.active{opacity:1;visibility:visible;}
+.cart-drawer{position:fixed;top:0;right:-100%;width:400px;max-width:100%;height:100vh;background:var(--card);box-shadow:-10px 0 40px rgba(0,0,0,.2);z-index:1901;display:flex;flex-direction:column;transition:right .35s cubic-bezier(.4,0,.2,1);}
+.cart-drawer.open{right:0;}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--border);}
+.cart-header h2{font-size:1.1rem;display:flex;align-items:center;gap:.5rem;}
+.cart-header button{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text-muted);}
+.cart-items{flex:1;overflow-y:auto;padding:.8rem 1.2rem;}
+.cart-item{display:flex;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--border);}
+.cart-item img{width:56px;height:56px;object-fit:cover;border-radius:.5rem;}
+.cart-item-info{flex:1;}
+.cart-item-info h4{font-size:.85rem;margin-bottom:.2rem;}
+.cart-item-info .price{font-size:.82rem;color:var(--success);font-weight:700;}
+.cart-item-qty{display:flex;align-items:center;gap:.4rem;margin-top:.3rem;}
+.cart-item-qty button{width:24px;height:24px;border-radius:50%;border:1px solid var(--border);background:var(--card);cursor:pointer;font-weight:700;color:var(--primary-light);}
+.cart-item-remove{background:none;border:none;color:var(--danger);cursor:pointer;font-size:.95rem;align-self:flex-start;}
+.cart-empty{text-align:center;padding:2.5rem 1rem;color:var(--text-muted);}
+.cart-empty i{font-size:2.5rem;margin-bottom:.8rem;display:block;}
+.cart-footer{padding:1rem 1.2rem;border-top:1px solid var(--border);}
+.cart-total{display:flex;justify-content:space-between;font-size:1rem;font-weight:700;margin-bottom:.8rem;}
+.cart-total span:last-child{color:var(--success);}
+.btn-checkout{width:100%;padding:.8rem;border:none;border-radius:40px;font-weight:700;font-size:.9rem;cursor:pointer;margin-bottom:.4rem;display:flex;align-items:center;justify-content:center;gap:.5rem;background:#25D366;color:#fff;}
+.btn-checkout:hover{background:#20b859;}
+.btn-checkout.email{background:var(--primary-light);}
+.btn-checkout.email:hover{background:#1d4ed8;}
+
+/* ============ MODAL ============ */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);align-items:center;justify-content:center;z-index:2000;padding:1rem;}
+.modal.active{display:flex;}
+.modal-content{background:var(--card);width:100%;max-width:600px;border-radius:var(--radius-lg);padding:1.2rem;box-shadow:var(--shadow-lg);max-height:90vh;overflow-y:auto;animation:modalIn .25s;}
+.modal-content.wide{max-width:900px;}
+@keyframes modalIn{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:scale(1);}}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);}
+.modal-header h2{font-size:1.1rem;display:flex;align-items:center;gap:.5rem;}
+.modal-header button{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text-muted);}
+.modal-footer{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);flex-wrap:wrap;}
+
+/* ============ FORMS ============ */
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;margin-bottom:.3rem;font-weight:600;color:var(--primary-dark);font-size:.88rem;}
+.form-group label i{color:var(--primary-light);width:1.1rem;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:var(--radius);font-size:.9rem;transition:.2s;background:#f8fafc;font-family:inherit;color:var(--text);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary-light);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+
+/* ============ ADMIN ============ */
+.admin-tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:1.2rem;border-bottom:2px solid var(--border);overflow-x:auto;}
+.admin-tab{background:none;border:none;padding:.7rem 1rem;font-weight:600;font-size:.85rem;cursor:pointer;color:var(--text-muted);border-bottom:3px solid transparent;transition:.2s;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+.admin-tab:hover{color:var(--primary-light);}
+.admin-tab.active{color:var(--primary-light);border-bottom-color:var(--primary-light);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.8rem;margin-bottom:1.2rem;}
+.stat-box{background:var(--card);padding:.9rem;border-radius:var(--radius);box-shadow:var(--shadow);border-left:4px solid var(--primary-light);}
+.stat-box .label{font-size:.72rem;color:var(--text-muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em;}
+.stat-box .value{font-size:1.4rem;font-weight:800;}
+.stat-box .value.blue{color:var(--primary-light);}
+.stat-box .value.green{color:var(--success);}
+.stat-box .value.orange{color:var(--warning);}
+.stat-box .value.red{color:var(--danger);}
+.admin-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:.82rem;}
+.admin-table th,.admin-table td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--border);}
+.admin-table th{background:#f8fafc;font-weight:700;color:var(--text-muted);text-transform:uppercase;font-size:.7rem;letter-spacing:.05em;}
+.admin-table tr:hover td{background:#f8fafc;}
+.admin-table img{width:40px;height:40px;object-fit:cover;border-radius:.4rem;}
+.admin-table input[type=number]{width:70px;padding:.3rem;}
+.login-box{max-width:380px;margin:3rem auto;background:var(--card);padding:2.5rem 2rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);text-align:center;}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:1rem;}
+.dash-card{background:var(--card);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);}
+.dash-card h3{margin-bottom:.8rem;font-size:.95rem;color:var(--primary-dark);}
+.dash-card canvas{max-height:240px;}
+
+/* ============ TOAST ============ */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--primary-dark);color:#fff;padding:.9rem 1.4rem;border-radius:40px;box-shadow:var(--shadow-lg);z-index:3000;transition:.4s;opacity:0;max-width:90vw;text-align:center;font-size:.9rem;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ============ FLUTUANTES ============ */
+.float-wpp{position:fixed;bottom:24px;right:24px;background:#25D366;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.7rem;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:100;text-decoration:none;transition:transform .3s;}
+.float-wpp:hover{transform:scale(1.1) rotate(6deg);}
+.top-arrow{position:fixed;bottom:92px;right:24px;background:rgba(37,99,235,.85);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;cursor:pointer;z-index:99;transition:.2s;}
+.top-arrow:hover{transform:translateY(-3px);}
+
+/* ============ FOOTER ============ */
+footer{background:rgba(15,23,42,.95);color:#94a3b8;padding:2.5rem clamp(1rem,3vw,5%) 1rem;margin-top:2.5rem;border-radius:2rem 2rem 0 0;}
+.footer-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;}
+.footer-col h4{color:#fff;margin-bottom:.8rem;font-size:.95rem;}
+.footer-col p,.footer-col a{color:#94a3b8;text-decoration:none;margin:.35rem 0;font-size:.85rem;display:block;transition:.2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{max-width:1300px;margin:1.5rem auto 0;padding-top:1rem;border-top:1px solid #1e293b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.8rem;text-align:center;}
+
+/* ============ IA FLOAT ============ */
+.ai-fab{position:fixed;bottom:90px;right:24px;background:var(--primary);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;box-shadow:0 8px 24px rgba(30,58,138,.4);z-index:101;cursor:pointer;border:none;transition:.3s;}
+.ai-fab:hover{transform:scale(1.1);}
+.ai-panel{position:fixed;bottom:160px;right:24px;width:min(360px,calc(100vw - 48px));height:480px;background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);z-index:2000;display:none;flex-direction:column;overflow:hidden;}
+.ai-panel.open{display:flex;}
+.ai-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:var(--primary);color:#fff;}
+.ai-head strong{display:flex;align-items:center;gap:.5rem;font-size:.95rem;}
+.ai-head button{background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;}
+.ai-body{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.6rem;font-size:.85rem;}
+.msg{padding:.55rem .85rem;border-radius:14px;max-width:85%;line-height:1.4;}
+.msg.bot{background:#eef5ff;align-self:flex-start;}
+.msg.user{background:var(--primary);color:#fff;align-self:flex-end;}
+.msg a{color:var(--warning);font-weight:700;}
+.ai-form{display:flex;border-top:1px solid var(--border);}
+.ai-form input{flex:1;border:none;padding:.7rem .9rem;font-size:.85rem;outline:none;background:var(--card);color:var(--text);}
+.ai-form button{border:none;background:var(--primary-light);color:#fff;padding:0 1rem;cursor:pointer;}
+
+/* ============ RESPONSIVO ============ */
+@media (max-width:768px){
+  .top-bar{flex-direction:column;align-items:flex-start;gap:.3rem;font-size:.72rem;}
+  .top-bar span{margin-right:.6rem;}
+  .menu-toggle{display:block;order:3;}
+  .nav-menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:1rem;gap:.2rem;box-shadow:var(--shadow-lg);display:none;align-items:stretch;border-bottom:2px solid var(--border);}
+  .nav-menu.open{display:flex;}
+  .nav-menu > li > a{width:100%;padding:.7rem 1rem;border-radius:8px;}
+  .hero{padding:2.5rem 1.2rem;}
+  .form-row{grid-template-columns:1fr;}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;}
+  .cart-drawer{width:100%;}
+  .admin-table{font-size:.75rem;}
+  .admin-table th,.admin-table td{padding:.4rem;}
+  .ai-panel{height:70vh;bottom:150px;}
+}
+@media (max-width:480px){
+  .metric-grid{grid-template-columns:1fr 1fr;}
+  .section-title{font-size:1.2rem;}
+}
+
+/* ============ DARK MODE ============ */
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--text-muted:#94a3b8;--border:#334155;}
+body.dark nav{background:rgba(30,41,59,.95);}
+body.dark .form-group input,body.dark .form-group select,body.dark .form-group textarea{background:#0f172a;color:#f1f5f9;}
+body.dark .search-box input,body.dark .sort-select{background:#1e293b;color:#f1f5f9;}
+body.dark .admin-table th{background:#0f172a;}
+body.dark .msg.bot{background:#334155;color:#f1f5f9;}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="top-bar">
+  <div>
+    <span><i class="fas fa-phone-alt"></i> 946 299 834</span>
+    <span><i class="fas fa-map-marker-alt"></i> Viana, Vila Flor</span>
+    <span><i class="fas fa-envelope"></i> dpedroservice@gmail.com</span>
+  </div>
+  <div>
+    <a href="https://wa.me/244946299834" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://www.linkedin.com/in/daniel-pedro-bb03872b5/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="https://www.instagram.com/dpedro_solucoes/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a onclick="toggleTheme()" style="cursor:pointer" aria-label="Tema"><i class="fas fa-moon"></i></a>
+  </div>
+</div>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <a class="logo" onclick="navigate('inicio');return false;" style="cursor:pointer">
+    <img src="assets/produtos/1.png" alt="D.PEDRO" onerror="this.style.display='none'">
+    <div class="logo-text">D.PEDRO SOLUÇÕES <small>TECNOLOGIA · SEGURANÇA · ENERGIA</small></div>
+  </a>
+  <button class="menu-toggle" onclick="document.querySelector('.nav-menu').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+  <ul class="nav-menu">
+    <li><a class="nav-link" data-page="inicio" onclick="navigate('inicio')"><i class="fas fa-home"></i> Início</a></li>
+    <li><a class="nav-link" data-page="loja" onclick="navigate('loja')"><i class="fas fa-shopping-bag"></i> Loja</a></li>
+    <li><a class="nav-link" data-page="erp" onclick="navigate('erp')"><i class="fas fa-desktop"></i> KanawaSoft ERP</a></li>
+    <li><a class="nav-link" data-page="empresa" onclick="navigate('empresa')"><i class="fas fa-building"></i> Empresa</a></li>
+    <li><a class="nav-link" data-page="contactos" onclick="navigate('contactos')"><i class="fas fa-envelope"></i> Contactos</a></li>
+    <li><a class="nav-cart" onclick="openCart()"><i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cartBadge">0</span></a></li>
+    <li><a class="btn-app" data-page="admin" onclick="navigate('admin')"><i class="fas fa-lock"></i> Admin</a></li>
+  </ul>
+</nav>
+
+<!-- ================= PÁGINAS ================= -->
+<main id="pageContainer">
+  <section class="page active" id="page-inicio"></section>
+  <section class="page" id="page-loja"></section>
+  <section class="page" id="page-erp"></section>
+  <section class="page" id="page-empresa"></section>
+  <section class="page" id="page-contactos"></section>
+  <section class="page" id="page-recrutamento"></section>
+  <section class="page" id="page-indicar"></section>
+  <section class="page" id="page-manutencao"></section>
+  <section class="page" id="page-atualizacoes"></section>
+  <section class="page" id="page-ajuda"></section>
+  <section class="page" id="page-admin"></section>
+</main>
+
+<!-- ================= MODAL PRODUTO ================= -->
+<div class="modal" id="productModal">
+  <div class="modal-content wide" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2><i class="fas fa-box"></i> Detalhes</h2><button onclick="closeProduct()"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body" id="productDetail"></div>
+  </div>
+</div>
+
+<!-- ================= MODAL FORM PRODUTO (admin) ================= -->
+<div class="modal" id="formModal">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2 id="formTitle"><i class="fas fa-plus"></i> Novo Produto</h2><button onclick="closeForm()"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="formId">
+      <div class="form-group"><label>Nome *</label><input type="text" id="formName"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Categoria</label><select id="formCategory"></select></div>
+        <div class="form-group"><label>Marca</label><input type="text" id="formBrand"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Preço (Kz) *</label><input type="number" id="formPrice"></div>
+        <div class="form-group"><label>Promo (Kz)</label><input type="number" id="formPromo"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Stock</label><input type="number" id="formStock"></div>
+        <div class="form-group"><label>Garantia</label><input type="text" id="formWarranty"></div>
+      </div>
+      <div class="form-group"><label>Imagem (URL)</label><input type="text" id="formImage" placeholder="assets/produtos/1.png"></div>
+      <div class="form-group"><label>Especificações</label><input type="text" id="formSpecs"></div>
+      <div class="form-group"><label>Descrição</label><textarea id="formDescription" rows="2"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Estado</label><select id="formPublished"><option value="1">Publicado</option><option value="0">Rascunho</option></select></div>
+        <div class="form-group"><label>Partilhado</label><select id="formShared"><option value="0">Não</option><option value="1">Sim</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" style="background:var(--border);color:var(--text);" onclick="closeForm()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveForm()"><i class="fas fa-save"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CARRINHO ================= -->
+<div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header"><h2><i class="fas fa-shopping-cart"></i> Carrinho</h2><button onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">Kz 0</span></div>
+    <button class="btn-checkout" onclick="checkoutWhatsApp()"><i class="fab fa-whatsapp"></i> Finalizar WhatsApp</button>
+    <button class="btn-checkout email" onclick="checkoutEmail()"><i class="fas fa-envelope"></i> Finalizar Email</button>
+  </div>
+</div>
+
+<!-- ================= IA FAQ ================= -->
+<button class="ai-fab" onclick="toggleAI()" aria-label="Assistente IA"><i class="fas fa-robot"></i></button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head"><strong><i class="fas fa-robot"></i> Assistente D.PEDRO</strong><button onclick="toggleAI()"><i class="fas fa-times"></i></button></div>
+  <div class="ai-body" id="aiBody">
+    <div class="msg bot">Olá! Sou o assistente da D.PEDRO. Pergunte sobre produtos, preços, entrega, garantia, contacto, ERP, energia solar ou segurança.</div>
+  </div>
+  <form class="ai-form" onsubmit="event.preventDefault(); askAI()">
+    <input id="aiInput" placeholder="Escreve a tua pergunta..." autocomplete="off" required>
+    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+  </form>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>D.PEDRO SOLUÇÕES</h4><p>Comércio e Prestação de Serviços, Lda.</p><p>Luanda, Angola</p></div>
+    <div class="footer-col"><h4>Sede</h4><p>KILAMBA, Vila Flor, Luanda</p><p>Rua Direita da Engevia</p></div>
+    <div class="footer-col"><h4>Contactos</h4><p>+244 946 299 834</p><p>dpedroservice@gmail.com</p></div>
+    <div class="footer-col">
+      <h4>Links</h4>
+      <a onclick="navigate('inicio')">Início</a>
+      <a onclick="navigate('loja')">Loja</a>
+      <a onclick="navigate('erp')">KanawaSoft ERP</a>
+      <a onclick="navigate('empresa')">Empresa</a>
+      <a onclick="navigate('contactos')">Contactos</a>
+      <a onclick="navigate('ajuda')">Ajuda</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 D.PEDRO SOLUÇÕES, LDA — Todos os direitos reservados</div>
+    <div>Feito em Angola 🇦🇴</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/244946299834" target="_blank" class="float-wpp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<div class="top-arrow" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Topo"><i class="fas fa-arrow-up"></i></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   D.PEDRO SOLUÇÕES — NÚCLEO UNIFICADO DE PRODUÇÃO
+   Tudo num único ficheiro, sem dependências externas de backend.
+   ========================================================= */
+'use strict';
+
+// ============ CONSTANTES ============
+const WHATSAPP = '244946299834';
+const ADMIN_PASSWORD = 'dpedro2026'; // Muda isto antes de publicar!
+const K = { PRODUCTS:'dp_products_v1', CART:'dp_cart_v1', ORDERS:'dp_orders_v1', MSGS:'dp_msgs_v1', INTEG:'dp_integrations_v1', THEME:'dp_theme', AUTH:'dp_admin_auth' };
+
+const CATEGORIES = [
+  { id:'all', name:'Todos', icon:'fa-th' },
+  { id:'cftv', name:'CFTV', icon:'fa-video' },
+  { id:'seguranca', name:'Segurança', icon:'fa-shield-alt' },
+  { id:'energia', name:'Energia Solar', icon:'fa-solar-panel' },
+  { id:'redes', name:'Redes', icon:'fa-network-wired' },
+  { id:'acesso', name:'Acesso', icon:'fa-fingerprint' },
+  { id:'informatica', name:'Informática', icon:'fa-laptop' },
+  { id:'grafica', name:'Gráfica', icon:'fa-print' },
+];
+
+// ============ ESTADO ============
+let state = { products:[], cart:[], orders:[], msgs:[], integrations:[] };
+let currentCategory = 'all';
+let showOnlyOffers = false;
+let detailProduct = null, detailQty = 1;
+let charts = {};
+
+// ============ HELPERS ============
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
+const esc = s => { const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; };
+const fmtKz = n => 'Kz ' + Number(n||0).toLocaleString('pt-AO');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const load = k => { try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch{ return null; } };
+const save = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ============ SEED 100 PRODUTOS ============
+function seedProducts(){
+  const cats = CATEGORIES.filter(c=>c.id!=='all');
+  const list = [];
+  for (let i=1; i<=100; i++){
+    const cat = cats[i % cats.length];
+    const price = 5000 + i*450;
+    const promo = i % 4 === 0 ? Math.round(price*0.85) : null;
+    const stock = i % 13 === 0 ? 0 : 5 + (i%40);
+    list.push({
+      id:i,
+      sku:`SKU-${String(i).padStart(3,'0')}`,
+      name:`Produto ${i} — ${cat.name}`,
+      category:cat.id,
+      brand:['Hikvision','Dahua','TP-Link','JA Solar','Growatt','HP','ZKTeco','Samsung'][i%8],
+      price,
+      promo,
+      stock,
+      warranty:(i%3===0?'2 anos':'1 ano'),
+      image:`assets/produtos/${i}.png`,
+      specs:`Modelo DP-${i} · Alta qualidade · Garantia ${(i%3===0?'2 anos':'1 ano')}`,
+      description:`Descrição do produto ${i} da categoria ${cat.name}. Produto profissional com garantia e suporte técnico D.PEDRO.`,
+      published: i % 7 !== 0, // alguns em rascunho
+      shared: i % 5 === 0,
+      created:Date.now() - i*3600000,
+    });
+  }
+  return list;
+}
+
+// ============ PERSISTÊNCIA ============
+function loadState(){
+  state.products = load(K.PRODUCTS) || seedProducts();
+  state.cart     = load(K.CART) || [];
+  state.orders   = load(K.ORDERS) || [];
+  state.msgs     = load(K.MSGS) || [];
+  state.integrations = load(K.INTEG) || [];
+  save(K.PRODUCTS, state.products);
+}
+function persist(){ save(K.PRODUCTS,state.products); save(K.CART,state.cart); save(K.ORDERS,state.orders); save(K.MSGS,state.msgs); save(K.INTEG,state.integrations); }
+
+// ============ TEMA ============
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  save(K.THEME, document.body.classList.contains('dark')?'dark':'light');
+}
+
+// ============ NAVEGAÇÃO SPA ============
+const PAGE_RENDERERS = {
+  inicio: renderInicio,
+  loja: renderLoja,
+  erp: renderERP,
+  empresa: renderEmpresa,
+  contactos: renderContactos,
+  recrutamento: renderRecrutamento,
+  indicar: renderIndicar,
+  manutencao: renderManutencao,
+  atualizacoes: renderAtualizacoes,
+  ajuda: renderAjuda,
+  admin: renderAdmin,
+};
+function navigate(page){
+  if(!PAGE_RENDERERS[page]) page='inicio';
+  $$('.page').forEach(p=>p.classList.remove('active'));
+  const el = $('#page-'+page);
+  if(el){ el.innerHTML=''; PAGE_RENDERERS[page](el); el.classList.add('active'); }
+  $$('.nav-link').forEach(a=>a.classList.remove('active'));
+  const link = $(`.nav-link[data-page="${page}"]`); if(link) link.classList.add('active');
+  $('#pageContainer').scrollIntoView({behavior:'smooth', block:'start'});
+  $('#cartDrawer')?.classList.remove('open'); $('#cartBackdrop')?.classList.remove('active');
+  $('.nav-menu')?.classList.remove('open');
+  location.hash = page;
+}
+window.navigate = navigate;
+
+// ============ RENDER: INÍCIO ============
+function renderInicio(el){
+  const publicados = state.products.filter(p=>p.published);
+  const featured = publicados.filter(p=>p.promo && p.promo<p.price).slice(0,4);
+  const anos = 5, clientes = 200 + state.orders.length, prods = publicados.length;
+  el.innerHTML = `
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">🏢 Empresa Angolana · Desde 2021</div>
+        <h1>Tecnologia, <span>Segurança</span><br>& Energia</h1>
+        <p>Loja online, serviços técnicos especializados e o sistema de gestão <strong>KanawaSoft ERP</strong>.</p>
+        <div class="hero-actions">
+          <button class="btn btn-success btn-lg" onclick="navigate('loja')"><i class="fas fa-shopping-bag"></i> Ver Loja</button>
+          <button class="btn btn-warning btn-lg" onclick="navigate('erp')"><i class="fas fa-desktop"></i> KanawaSoft ERP</button>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="metric-grid">
+        <div class="metric-card"><div class="label">Anos</div><div class="value">${anos}+</div></div>
+        <div class="metric-card" style="border-color:var(--success)"><div class="label">Clientes</div><div class="value" style="color:var(--success)">${clientes}+</div></div>
+        <div class="metric-card" style="border-color:var(--warning)"><div class="label">Produtos</div><div class="value" style="color:var(--warning)">${prods}</div></div>
+        <div class="metric-card"><div class="label">Suporte</div><div class="value">24/7</div></div>
+      </div>
+
+      <h2 class="section-title"><i class="fas fa-star"></i> Porquê escolher?</h2>
+      <div class="card-grid">
+        <div class="card"><div class="info-card-icon"><i class="fas fa-shield-alt"></i></div><h3>Certificado</h3><p>Marcas Hikvision, Dahua, TP-Link, JA Solar.</p></div>
+        <div class="card"><div class="info-card-icon"><i class="fas fa-truck-fast"></i></div><h3>Entrega Rápida</h3><p>Luanda em 24-48h.</p></div>
+        <div class="card"><div class="info-card-icon"><i class="fas fa-handshake"></i></div><h3>Suporte</h3><p>Técnicos certificados.</p></div>
+        <div class="card"><div class="info-card-icon"><i class="fas fa-credit-card"></i></div><h3>Pagamento</h3><p>Multicaixa, transferência, dinheiro.</p></div>
+      </div>
+
+      <h2 class="section-title"><i class="fas fa-fire"></i> Produtos em Destaque</h2>
+      <div class="products-grid">${featured.map(p=>productCardHTML(p)).join('') || '<p style="color:var(--text-muted)">Sem promoções ativas.</p>'}</div>
+    </div>
+  `;
+}
+
+// ============ RENDER: LOJA ============
+function renderLoja(el){
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem">
+      <h2 class="section-title"><i class="fas fa-shopping-bag"></i> Loja Online</h2>
+      <p class="section-subtitle">Produtos com garantia e entrega em Angola.</p>
+      <div class="categories-grid" id="catsGrid"></div>
+      <div class="filters">
+        <div class="search-box"><i class="fas fa-search"></i><input id="searchInput" placeholder="Pesquisar produtos..." oninput="filterProducts()"></div>
+        <select class="sort-select" id="sortSelect" onchange="filterProducts()">
+          <option value="default">Ordenar</option>
+          <option value="price-asc">Preço ↑</option>
+          <option value="price-desc">Preço ↓</option>
+          <option value="name">Nome A-Z</option>
+        </select>
+        <button class="btn-ofertas" id="btnOfertas" onclick="toggleOfertas()">🔥 Ofertas</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  `;
+  renderCats();
+  filterProducts();
+}
+function renderCats(){
+  const g = $('#catsGrid'); if(!g) return;
+  g.innerHTML = CATEGORIES.map(c=>`
+    <div class="category-card ${c.id===currentCategory?'active':''}" onclick="setCategory('${c.id}')">
+      <i class="fas ${c.icon}"></i><span>${c.name}</span>
+    </div>`).join('');
+}
+function setCategory(c){ currentCategory=c; showOnlyOffers=false; $('#btnOfertas')?.classList.remove('active'); renderCats(); filterProducts(); }
+function toggleOfertas(){ showOnlyOffers=!showOnlyOffers; $('#btnOfertas')?.classList.toggle('active',showOnlyOffers); filterProducts(); }
+window.setCategory = setCategory; window.toggleOfertas = toggleOfertas;
+
+function productCardHTML(p){
+  const price = p.promo || p.price;
+  const hasPromo = p.promo && p.promo < p.price;
+  const inStock = p.stock > 0;
+  const catName = CATEGORIES.find(c=>c.id===p.category)?.name || p.category;
+  return `<div class="product-card">
+    <div class="product-image" onclick="openProduct(${p.id})">
+      <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='assets/produtos/1.png'">
+      ${hasPromo?'<span class="product-badge promo">PROMO</span>':''}
+      ${!inStock?'<span class="product-badge out">ESGOTADO</span>':''}
+    </div>
+    <div class="product-info">
+      <div class="product-cat">${catName}</div>
+      <h3 class="product-name" onclick="openProduct(${p.id})">${esc(p.name)}</h3>
+      <p class="product-specs">${esc(p.specs)}</p>
+      <div class="product-price"><span class="current">${fmtKz(price)}</span>${hasPromo?`<span class="old">${fmtKz(p.price)}</span>`:''}</div>
+      <div class="product-stock ${inStock?'in':'out'}"><i class="fas fa-${inStock?'check-circle':'times-circle'}"></i> ${inStock?`Stock: ${p.stock}`:'Esgotado'}</div>
+      <div class="product-actions">
+        <button class="btn-add-cart" onclick="addToCart(${p.id},1)" ${!inStock?'disabled':''}><i class="fas fa-cart-plus"></i> ${inStock?'Adicionar':'Esgotado'}</button>
+        <button class="btn-view" onclick="openProduct(${p.id})"><i class="fas fa-eye"></i></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function filterProducts(){
+  const g = $('#productsGrid'); if(!g) return;
+  const s = ($('#searchInput')?.value || '').toLowerCase();
+  const sort = $('#sortSelect')?.value || 'default';
+  let list = state.products.filter(p=>{
+    if(!p.published) return false;
+    const matchCat = currentCategory==='all' || p.category===currentCategory;
+    const matchSearch = p.name.toLowerCase().includes(s) || (p.specs||'').toLowerCase().includes(s) || (p.brand||'').toLowerCase().includes(s);
+    const matchOffer = !showOnlyOffers || (p.promo && p.promo<p.price);
+    return matchCat && matchSearch && matchOffer;
+  });
+  if(sort==='price-asc') list.sort((a,b)=>(a.promo||a.price)-(b.promo||b.price));
+  if(sort==='price-desc') list.sort((a,b)=>(b.promo||b.price)-(a.promo||a.price));
+  if(sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+  g.innerHTML = list.length
+    ? list.map(productCardHTML).join('')
+    : '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted)"><i class="fas fa-search" style="font-size:2.5rem;margin-bottom:1rem;display:block"></i>Nenhum produto encontrado.</div>';
+}
+window.filterProducts = filterProducts;
+
+// ============ DETALHE PRODUTO ============
+function openProduct(id){
+  const p = state.products.find(x=>x.id===id); if(!p) return;
+  detailProduct = p; detailQty = 1;
+  const price = p.promo||p.price;
+  const hasPromo = p.promo && p.promo<p.price;
+  const inStock = p.stock>0;
+  const catName = CATEGORIES.find(c=>c.id===p.category)?.name||p.category;
+  $('#productDetail').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem" class="detail-grid">
+      <div style="border-radius:1rem;overflow:hidden;aspect-ratio:1;background:var(--bg)">
+        <img src="${p.image}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover" onerror="this.src='assets/produtos/1.png'">
+      </div>
+      <div>
+        <div style="color:var(--primary-light);font-weight:600;font-size:.8rem;text-transform:uppercase;margin-bottom:.5rem">${catName}</div>
+        <h2 style="font-size:1.4rem;margin-bottom:.4rem">${esc(p.name)}</h2>
+        <div style="color:var(--text-muted);font-size:.85rem;margin-bottom:.8rem">Marca: <strong>${esc(p.brand)}</strong> · SKU: ${p.sku}</div>
+        <div style="display:flex;align-items:baseline;gap:.8rem;margin:1rem 0">
+          <span style="font-size:1.8rem;font-weight:800;color:var(--success)">${fmtKz(price)}</span>
+          ${hasPromo?`<span style="color:var(--text-muted);text-decoration:line-through">${fmtKz(p.price)}</span>`:''}
+        </div>
+        <div style="margin-bottom:.7rem;color:${inStock?'var(--success)':'var(--danger)'}"><i class="fas fa-${inStock?'check-circle':'times-circle'}"></i> ${inStock?`Em stock (${p.stock})`:'Esgotado'}</div>
+        <div style="background:var(--bg);padding:.7rem;border-radius:.6rem;margin-bottom:.7rem;font-size:.85rem"><strong>Especificações:</strong> ${esc(p.specs)}</div>
+        <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:.8rem">${esc(p.description)}</p>
+        <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem"><i class="fas fa-shield-alt"></i> Garantia: ${esc(p.warranty)}</div>
+        ${inStock?`
+          <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:1rem">
+            <span style="font-weight:600;font-size:.9rem">Qtd:</span>
+            <button onclick="changeDetailQty(-1)" style="width:34px;height:34px;border-radius:50%;border:2px solid var(--border);background:var(--card);cursor:pointer;font-weight:700">−</button>
+            <span id="detailQtyEl" style="font-weight:700;min-width:30px;text-align:center">1</span>
+            <button onclick="changeDetailQty(1)" style="width:34px;height:34px;border-radius:50%;border:2px solid var(--border);background:var(--card);cursor:pointer;font-weight:700">+</button>
+          </div>
+          <div style="display:flex;gap:.5rem">
+            <button class="btn btn-primary" onclick="addDetailToCart()" style="flex:1"><i class="fas fa-cart-plus"></i> Adicionar</button>
+            <button class="btn btn-success" onclick="buyDetailNow()" style="flex:1"><i class="fab fa-whatsapp"></i> Comprar</button>
+          </div>
+        `:`<div style="background:#fef2f2;padding:.8rem;border-radius:.6rem;color:#991b1b;margin-bottom:.8rem"><i class="fas fa-info-circle"></i> Esgotado. Contacte-nos para reposição.</div>
+        <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, quando estará disponível '+p.name+'?')}" target="_blank" class="btn btn-success btn-block"><i class="fab fa-whatsapp"></i> Perguntar disponibilidade</a>`}
+      </div>
+    </div>`;
+  $('#productModal').classList.add('active');
+}
+window.openProduct = openProduct;
+function changeDetailQty(d){
+  if(!detailProduct) return;
+  detailQty = Math.max(1, Math.min(detailProduct.stock, detailQty+d));
+  $('#detailQtyEl').textContent = detailQty;
+}
+function addDetailToCart(){ if(detailProduct){ addToCart(detailProduct.id, detailQty); closeProduct(); } }
+function buyDetailNow(){
+  if(!detailProduct) return;
+  const price = detailProduct.promo||detailProduct.price;
+  const msg = `*PEDIDO - D.PEDRO*\n\n*Produto:* ${detailProduct.name}\n*Qtd:* ${detailQty}\n*Total:* ${fmtKz(price*detailQty)}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function closeProduct(){ $('#productModal').classList.remove('active'); detailProduct=null; }
+window.changeDetailQty = changeDetailQty;
+window.addDetailToCart = addDetailToCart;
+window.buyDetailNow = buyDetailNow;
+window.closeProduct = closeProduct;
+
+// ============ CARRINHO ============
+function addToCart(id, qty){
+  const p = state.products.find(x=>x.id===id); if(!p) return;
+  qty = Math.max(1, parseInt(qty)||1);
+  const price = p.promo||p.price;
+  const ex = state.cart.find(i=>i.id===id);
+  if(ex) ex.qty = Math.min(p.stock, ex.qty+qty);
+  else state.cart.push({ id:p.id, name:p.name, price, image:p.image, qty:Math.min(p.stock,qty) });
+  save(K.CART, state.cart);
+  updateCartBadge(); renderCart();
+  toast(`${p.name} adicionado ao carrinho`);
+  openCart();
+}
+window.addToCart = addToCart;
+
+function removeFromCart(id){ state.cart = state.cart.filter(i=>i.id!==id); save(K.CART,state.cart); updateCartBadge(); renderCart(); }
+function changeCartQty(id, d){ const it=state.cart.find(i=>i.id===id); if(it){ it.qty=Math.max(1,it.qty+d); save(K.CART,state.cart); renderCart(); } }
+window.removeFromCart = removeFromCart;
+window.changeCartQty = changeCartQty;
+
+function updateCartBadge(){
+  const n = state.cart.reduce((s,i)=>s+i.qty,0);
+  const b = $('#cartBadge'); if(b){ b.textContent = n; b.style.display = n?'inline-block':'none'; }
+}
+function renderCart(){
+  const box = $('#cartItems'), totalEl = $('#cartTotal'); if(!box) return;
+  if(!state.cart.length){
+    box.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-cart"></i>O carrinho está vazio.</div>';
+  } else {
+    box.innerHTML = state.cart.map(i=>`
+      <div class="cart-item">
+        <img src="${i.image}" alt="${esc(i.name)}" onerror="this.src='assets/produtos/1.png'">
+        <div class="cart-item-info">
+          <h4>${esc(i.name)}</h4>
+          <div class="price">${fmtKz(i.price)}</div>
+          <div class="cart-item-qty">
+            <button onclick="changeCartQty(${i.id},-1)">−</button><span>${i.qty}</span><button onclick="changeCartQty(${i.id},1)">+</button>
+          </div>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${i.id})"><i class="fas fa-trash"></i></button>
+      </div>`).join('');
+  }
+  totalEl.textContent = fmtKz(state.cart.reduce((s,i)=>s+i.price*i.qty,0));
+}
+function openCart(){ $('#cartDrawer').classList.add('open'); $('#cartBackdrop').classList.add('active'); renderCart(); }
+function closeCart(){ $('#cartDrawer').classList.remove('open'); $('#cartBackdrop').classList.remove('active'); }
+window.openCart = openCart; window.closeCart = closeCart;
+
+// ============ CHECKOUT ============
+function finalizar(method){
+  if(!state.cart.length){ toast('Carrinho vazio'); return; }
+  // Baixa de stock + registo da encomenda
+  const order = {
+    id: 'DP-' + new Date().getFullYear() + '-' + String(state.orders.length+1).padStart(4,'0'),
+    date: new Date().toISOString(),
+    method,
+    items: state.cart.map(i=>({ ...i })),
+    total: state.cart.reduce((s,i)=>s+i.price*i.qty,0),
+    status:'pendente'
+  };
+  state.cart.forEach(ci=>{
+    const p = state.products.find(x=>x.id===ci.id);
+    if(p) p.stock = Math.max(0, p.stock - ci.qty);
+  });
+  state.orders.unshift(order);
+  state.cart = [];
+  persist(); updateCartBadge(); renderCart(); closeCart();
+  return order;
+}
+function checkoutWhatsApp(){
+  const order = finalizar('WhatsApp'); if(!order) return;
+  let msg = '*PEDIDO — D.PEDRO SOLUÇÕES*\n\n';
+  order.items.forEach(i=>{ msg += `• ${i.name} (x${i.qty}) — ${fmtKz(i.price*i.qty)}\n`; });
+  msg += `\n*TOTAL:* ${fmtKz(order.total)}\n*Ref:* ${order.id}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+  toast('Pedido registado! Stock atualizado.');
+}
+function checkoutEmail(){
+  const order = finalizar('Email'); if(!order) return;
+  let body = 'PEDIDO — D.PEDRO SOLUÇÕES\n\n';
+  order.items.forEach(i=>{ body += `${i.name} (x${i.qty}) — ${fmtKz(i.price*i.qty)}\n`; });
+  body += `\nTOTAL: ${fmtKz(order.total)}\nRef: ${order.id}`;
+  window.location.href = `mailto:dpedroservice@gmail.com?subject=Pedido ${order.id}&body=${encodeURIComponent(body)}`;
+  toast('Pedido registado! A abrir email...');
+}
+window.checkoutWhatsApp = checkoutWhatsApp;
+window.checkoutEmail = checkoutEmail;
+
+// ============ RENDER: ERP ============
+function renderERP(el){
+  el.innerHTML = `
+    <div class="hero" style="background:linear-gradient(135deg,#0f172a,#1e3a8a)">
+      <div class="hero-content">
+        <h1 style="font-size:clamp(1.8rem,5vw,2.8rem)">Kanawa<span style="color:var(--gold)">Soft</span></h1>
+        <p>Sistema de Gestão Completo ERP — MRP para Windows</p>
+        <div style="margin:1rem 0"><span class="hero-badge">📌 v17.0.0</span> <span class="hero-badge">📅 Junho 2026</span></div>
+        <div class="hero-actions">
+          <a href="https://www.mediafire.com/file/o1s1x2cc4fb1144/Kanawa-Soft-ERP-Setup-17.0.0.exe/file" target="_blank" class="btn btn-success btn-lg"><i class="fas fa-download"></i> Baixar Agora</a>
+          <a href="https://wa.me/${WHATSAPP}?text=Olá,%20quero%20demonstração%20do%20KanawaSoft" target="_blank" class="btn btn-warning btn-lg"><i class="fas fa-calendar-alt"></i> Demonstração</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-tag"></i> Licenças</h2>
+      <div class="card-grid">
+        <div class="card" style="text-align:center"><h3>Básico</h3><div style="font-size:1.8rem;font-weight:800;color:var(--primary-light);margin:.8rem 0">14.500 Kz</div><p>✓ 1 utilizador<br>✓ PDV + Estoque<br>✓ Suporte por email</p><button class="btn btn-primary btn-block" style="margin-top:1rem" onclick="buyLicense('Básico',14500)">Comprar</button></div>
+        <div class="card" style="text-align:center;border:2px solid var(--gold)"><div style="background:var(--gold);color:#000;padding:.2rem .8rem;border-radius:20px;font-size:.75rem;font-weight:700;display:inline-block">MAIS POPULAR</div><h3>Profissional</h3><div style="font-size:1.8rem;font-weight:800;color:var(--primary-light);margin:.8rem 0">29.500 Kz</div><p>✓ 5 utilizadores<br>✓ Todos os módulos<br>✓ Suporte prioritário</p><button class="btn btn-success btn-block" style="margin-top:1rem" onclick="buyLicense('Profissional',29500)">Comprar</button></div>
+        <div class="card" style="text-align:center"><h3>Enterprise</h3><div style="font-size:1.8rem;font-weight:800;color:var(--primary-light);margin:.8rem 0">50.500 Kz</div><p>✓ Ilimitado<br>✓ Multi-empresa<br>✓ Suporte 24/7</p><button class="btn btn-primary btn-block" style="margin-top:1rem" onclick="buyLicense('Enterprise',50500)">Comprar</button></div>
+      </div>
+      <h2 class="section-title"><i class="fas fa-cubes"></i> Módulos</h2>
+      <div class="card-grid">
+        ${['Dashboard|fa-chart-pie','Vendas / PDV|fa-cash-register','Estoque|fa-boxes','MRP|fa-microchip','Financeiro|fa-coins','Fiscal AGT|fa-landmark','Clientes|fa-users','RH|fa-user-tie'].map(m=>{const [name,icon]=m.split('|');return `<div class="card" style="text-align:center"><div class="info-card-icon" style="margin:0 auto"><i class="fas ${icon}"></i></div><h3>${name}</h3></div>`}).join('')}
+      </div>
+    </div>`;
+}
+window.buyLicense = function(plan, value){
+  const msg = `*COMPRA DE LICENÇA - KANAWASOFT*\n\n*Plano:* ${plan}\n*Valor:* ${value.toLocaleString('pt-AO')} Kz`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+};
+
+// ============ RENDER: EMPRESA ============
+function renderEmpresa(el){
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem">
+      <div class="hero" style="border-radius:1.5rem;margin-bottom:1rem">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-building"></i> Sobre nós</div>
+          <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">D.PEDRO SOLUÇÕES</h1>
+          <p>Equipa angolana dedicada a proteger, conectar e energizar o futuro com tecnologia de confiança.</p>
+        </div>
+      </div>
+      <h2 class="section-title"><i class="fas fa-users"></i> Identidade</h2>
+      <div class="card-grid">
+        <div class="card"><div class="info-card-icon"><i class="fas fa-bullseye"></i></div><h3>Missão</h3><p>Soluções integradas de tecnologia, segurança eletrónica e energia, com elevados padrões de qualidade e inovação.</p></div>
+        <div class="card"><div class="info-card-icon"><i class="fas fa-eye"></i></div><h3>Visão</h3><p>Referência nacional em soluções tecnológicas e de segurança, reconhecida pela excelência e compromisso com o cliente.</p></div>
+        <div class="card"><div class="info-card-icon"><i class="fas fa-heart"></i></div><h3>Valores</h3><p>Ética, rigor técnico, inovação contínua, proximidade ao cliente, sustentabilidade e responsabilidade social.</p></div>
+      </div>
+      <h2 class="section-title"><i class="fas fa-history"></i> A nossa história</h2>
+      <div class="card-grid">
+        <div class="card"><h3>2021</h3><p>Fundação em Viana, Vila Flor, Luanda.</p></div>
+        <div class="card"><h3>2023</h3><p>Expansão para energia solar off grid e desenvolvimento de software.</p></div>
+        <div class="card"><h3>2024</h3><p>Parcerias com Hikvision, Dahua, JA Solar.</p></div>
+        <div class="card"><h3>2026</h3><p>Lançamento do KanawaSoft ERP e do Centro de Integrações.</p></div>
+      </div>
+      <div class="card" style="margin-top:1.5rem;text-align:center">
+        <h3>Quer fazer parte da equipa?</h3>
+        <p style="margin:.5rem 0 1rem">Consulte as nossas vagas e candidate-se.</p>
+        <button class="btn btn-primary" onclick="navigate('recrutamento')"><i class="fas fa-user-plus"></i> Ver vagas</button>
+      </div>
+    </div>`;
+}
+
+// ============ RENDER: CONTACTOS ============
+function renderContactos(el){
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem">
+      <h2 class="section-title"><i class="fas fa-envelope"></i> Contacte-nos</h2>
+      <p class="section-subtitle">Estamos prontos para ajudar.</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3 style="margin-bottom:1rem">Informações</h3>
+          <p style="margin-bottom:.6rem"><i class="fas fa-map-marker-alt" style="color:var(--primary-light);width:1.2rem"></i> Viana, Vila Flor, Luanda</p>
+          <p style="margin-bottom:.6rem"><i class="fas fa-phone-alt" style="color:var(--primary-light);width:1.2rem"></i> +244 946 299 834</p>
+          <p style="margin-bottom:.6rem"><i class="fas fa-envelope" style="color:var(--primary-light);width:1.2rem"></i> dpedroservice@gmail.com</p>
+          <p style="margin-bottom:.6rem"><i class="fas fa-clock" style="color:var(--primary-light);width:1.2rem"></i> Seg-Sex 8-18h | Sáb 8-13h</p>
+          <a href="https://wa.me/${WHATSAPP}" target="_blank" class="btn btn-success btn-block" style="margin-top:1rem"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+        <form class="card" onsubmit="event.preventDefault(); sendContact();">
+          <h3 style="margin-bottom:1rem">Pedido de Orçamento</h3>
+          <div class="form-group"><label>Nome *</label><input id="ctName" required></div>
+          <div class="form-group"><label>Telefone *</label><input id="ctPhone" type="tel" required></div>
+          <div class="form-group"><label>Email</label><input id="ctEmail" type="email"></div>
+          <div class="form-group"><label>Mensagem *</label><textarea id="ctMsg" rows="3" required></textarea></div>
+          <button type="submit" class="btn btn-success btn-block"><i class="fab fa-whatsapp"></i> Enviar via WhatsApp</button>
+        </form>
+      </div>
+    </div>`;
+}
+window.sendContact = function(){
+  const name=$('#ctName').value.trim(), phone=$('#ctPhone').value.trim(), email=$('#ctEmail').value.trim(), msg=$('#ctMsg').value.trim();
+  if(!name||!phone||!msg){ toast('Preencha todos os campos'); return; }
+  state.msgs.unshift({ id:uid(), date:new Date().toISOString(), nome:name, email, telefone:phone, mensagem:msg, status:'novo' });
+  save(K.MSGS, state.msgs);
+  let text = `*CONTACTO — D.PEDRO*\n\n*Nome:* ${name}\n*Telefone:* ${phone}\n${email?`*Email:* ${email}\n`:''}\n${msg}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank');
+};
+
+// ============ RENDER: RECRUTAMENTO ============
+function renderRecrutamento(el){
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem">
+      <h2 class="section-title"><i class="fas fa-user-plus"></i> Recrutamento</h2>
+      <p class="section-subtitle">Junte-se à equipa D.PEDRO SOLUÇÕES.</p>
+      <div class="card-grid">
+        ${[['Técnico CFTV','fa-video','Instalação e manutenção de videovigilância'],
+           ['Técnico Solar','fa-solar-panel','Instalação de sistemas fotovoltaicos'],
+           ['Técnico Redes','fa-network-wired','Redes estruturadas, switches, routers'],
+           ['Dev Web','fa-laptop-code','HTML, CSS, JS, PHP, MySQL']]
+          .map(([n,i,d])=>`<div class="card"><div class="info-card-icon"><i class="fas ${i}"></i></div><h3>${n}</h3><p>${d}</p><p style="margin-top:.5rem;font-size:.82rem"><strong>Local:</strong> Luanda</p></div>`).join('')}
+      </div>
+      <form class="card" style="max-width:600px;margin-top:1rem" onsubmit="event.preventDefault(); sendCandidatura();">
+        <h3 style="margin-bottom:1rem">Candidatar-me</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Nome *</label><input id="jobName" required></div>
+          <div class="form-group"><label>Telefone *</label><input id="jobPhone" type="tel" required></div>
+        </div>
+        <div class="form-group"><label>Email *</label><input id="jobEmail" type="email" required></div>
+        <div class="form-group"><label>Vaga *</label><select id="jobPosition" required>
+          <option value="">Selecione...</option>
+          <option>Técnico CFTV</option><option>Técnico Solar</option><option>Técnico Redes</option><option>Dev Web</option><option>Outra</option>
+        </select></div>
+        <div class="form-group"><label>Experiência</label><textarea id="jobMsg" rows="3"></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block"><i class="fab fa-whatsapp"></i> Enviar candidatura</button>
+      </form>
+    </div>`;
+}
+window.sendCandidatura = function(){
+  const name=$('#jobName').value.trim(), phone=$('#jobPhone').value.trim(), email=$('#jobEmail').value.trim(), pos=$('#jobPosition').value, msg=$('#jobMsg').value.trim();
+  if(!name||!phone||!email||!pos){ toast('Preencha os campos obrigatórios'); return; }
+  const text = `*CANDIDATURA — D.PEDRO*\n\n*Vaga:* ${pos}\n*Nome:* ${name}\n*Email:* ${email}\n*Telefone:* ${phone}\n${msg?`\n*Experiência:* ${msg}`:''}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank');
+};
+
+// ============ RENDER: INDICAR ============
+function renderIndicar(el){
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem">
+      <h2 class="section-title"><i class="fas fa-gift"></i> Indique e Ganhe</h2>
+      <p class="section-subtitle">Recomende a D.PEDRO e receba recompensas.</p>
+      <div class="card-grid">
+        ${[['Indique','fa-share-alt','Recomende um amigo, familiar ou empresa'],
+           ['Contactamos','fa-phone-alt','A nossa equipa apresenta as soluções'],
+           ['Ganhe','fa-hand-holding-usd','Receba recompensa em dinheiro ou serviços']]
+          .map(([n,i,d])=>`<div class="card"><div class="info-card-icon"><i class="fas ${i}"></i></div><h3>${n}</h3><p>${d}</p></div>`).join('')}
+      </div>
+      <form class="card" style="max-width:600px;margin-top:1rem" onsubmit="event.preventDefault(); sendReferral();">
+        <h3 style="margin-bottom:1rem">Indicar agora</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Seu nome *</label><input id="refName" required></div>
+          <div class="form-group"><label>Seu telefone *</label><input id="refPhone" type="tel" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Nome do indicado *</label><input id="refTargetName" required></div>
+          <div class="form-group"><label>Telefone do indicado *</label><input id="refTargetPhone" type="tel" required></div>
+        </div>
+        <div class="form-group"><label>Serviço</label><select id="refService"><option value="">—</option><option>CFTV</option><option>Energia Solar</option><option>KanawaSoft ERP</option><option>Outro</option></select></div>
+        <button type="submit" class="btn btn-primary btn-block"><i class="fab fa-whatsapp"></i> Enviar indicação</button>
+      </form>
+    </div>`;
+}
+window.sendReferral = function(){
+  const n=$('#refName').value.trim(), p=$('#refPhone').value.trim(), tn=$('#refTargetName').value.trim(), tp=$('#refTargetPhone').value.trim(), svc=$('#refService').value;
+  if(!n||!p||!tn||!tp){ toast('Preencha os campos obrigatórios'); return; }
+  const text = `*INDICAÇÃO — D.PEDRO*\n\n*De:* ${n} (${p})\n*Indicado:* ${tn} (${tp})\n${svc?`*Serviço:* ${svc}`:''}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank');
+};
+
+// ============ RENDER: MANUTENÇÃO ============
+function renderManutencao(el){
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem">
+      <h2 class="section-title"><i class="fas fa-tools"></i> Pedido de Manutenção</h2>
+      <div class="card-grid">
+        ${[['Preventiva','fa-calendar-check','Limpeza e verificação periódica'],
+           ['Corretiva','fa-wrench','Intervenção rápida em avarias'],
+           ['Suporte 24/7','fa-headset','Assistência remota e presencial'],
+           ['Contratos','fa-file-signature','Planos anuais com SLA']]
+          .map(([n,i,d])=>`<div class="card"><div class="info-card-icon"><i class="fas ${i}"></i></div><h3>${n}</h3><p>${d}</p></div>`).join('')}
+      </div>
+      <form class="card" style="max-width:600px;margin-top:1rem" onsubmit="event.preventDefault(); sendMaintenance();">
+        <h3 style="margin-bottom:1rem">Pedir assistência</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Nome *</label><input id="mtName" required></div>
+          <div class="form-group"><label>Telefone *</label><input id="mtPhone" type="tel" required></div>
+        </div>
+        <div class="form-group"><label>Localização *</label><input id="mtLocation" required></div>
+        <div class="form-group"><label>Equipamento *</label><select id="mtEquipment" required><option value="">Selecione</option><option>CFTV</option><option>Alarme</option><option>Controlo Acesso</option><option>Solar</option><option>Rede</option><option>Outro</option></select></div>
+        <div class="form-group"><label>Descrição *</label><textarea id="mtDesc" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block"><i class="fab fa-whatsapp"></i> Pedir assistência</button>
+      </form>
+    </div>`;
+}
+window.sendMaintenance = function(){
+  const n=$('#mtName').value.trim(), p=$('#mtPhone').value.trim(), l=$('#mtLocation').value.trim(), e=$('#mtEquipment').value, d=$('#mtDesc').value.trim();
+  if(!n||!p||!l||!e||!d){ toast('Preencha os campos'); return; }
+  const text = `*MANUTENÇÃO — D.PEDRO*\n\n*Nome:* ${n}\n*Tel:* ${p}\n*Local:* ${l}\n*Equip:* ${e}\n\n*Desc:* ${d}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank');
+};
+
+// ============ RENDER: ATUALIZAÇÕES ============
+function renderAtualizacoes(el){
+  const updates = [
+    ['26 Out 2026','Novo site online','Website redesenhado com melhor navegação e responsividade.'],
+    ['15 Out 2026','KanawaSoft ERP v17.0.0','Novo módulo MRP melhorado e fiscal AGT atualizado.'],
+    ['02 Out 2026','CFTV com IA','Câmaras com reconhecimento facial e deteção de objetos.'],
+    ['20 Set 2026','Nova linha solar','Painéis 550W monocristalino com garantia 25 anos.'],
+    ['05 Set 2026','App de monitorização','Aplicação móvel para sistemas em tempo real.'],
+    ['12 Ago 2026','Centro de Integrações','Ligar APIs e ERPs de forma segura.'],
+  ];
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem">
+      <h2 class="section-title"><i class="fas fa-sync-alt"></i> Atualizações</h2>
+      ${updates.map(([dt,t,d])=>`<div class="card" style="margin-bottom:.8rem;border-left:4px solid var(--primary-light)"><small style="color:var(--primary-light);font-weight:700">${dt}</small><h3 style="margin:.3rem 0">${t}</h3><p>${d}</p></div>`).join('')}
+    </div>`;
+}
+
+// ============ RENDER: AJUDA ============
+function renderAjuda(el){
+  const faqs = [
+    ['Como funciona a instalação de CFTV?','Visita técnica gratuita, elaboramos projeto, instalamos e configuramos acesso remoto via APP. Prazo 1-5 dias úteis.'],
+    ['Que dimensão de sistema solar preciso?','Depende do consumo. Fazemos levantamento de kWh/mês e dimensionamos painéis, inversor e baterias.'],
+    ['Os equipamentos têm garantia?','Sim, garantia de fábrica de 1 a 10 anos conforme o produto. Instalação com 1 ano de garantia.'],
+    ['Fazem manutenção?','Sim. Contratos preventivos e corretivos. Contacte-nos para planos.'],
+    ['Quais as formas de pagamento?','Transferência bancária, multicaixa, numerário e pagamento faseado.'],
+    ['Fazem projetos fora de Luanda?','Sim, atendemos todo o território angolano.'],
+  ];
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem">
+      <h2 class="section-title"><i class="fas fa-question-circle"></i> Ajuda & FAQ</h2>
+      ${faqs.map(([q,a])=>`<details class="card" style="margin-bottom:.6rem"><summary style="cursor:pointer;font-weight:700;color:var(--primary-dark)">${q}</summary><p style="margin-top:.6rem">${a}</p></details>`).join('')}
+      <div class="card" style="margin-top:1.5rem;text-align:center">
+        <h3>Ainda tem dúvidas?</h3>
+        <p style="margin:.5rem 0 1rem">Fale connosco por WhatsApp.</p>
+        <a href="https://wa.me/${WHATSAPP}" target="_blank" class="btn btn-success"><i class="fab fa-whatsapp"></i> Falar connosco</a>
+      </div>
+    </div>`;
+}
+
+// ============ RENDER: ADMIN ============
+function isAdmin(){ return localStorage.getItem(K.AUTH)==='1'; }
+function renderAdmin(el){
+  if(!isAdmin()){
+    el.innerHTML = `
+      <div class="container" style="padding-top:2rem">
+        <div class="login-box">
+          <i class="fas fa-lock" style="font-size:2.5rem;color:var(--primary-light);margin-bottom:1rem"></i>
+          <h2 style="margin-bottom:1rem">Área Restrita</h2>
+          <input type="password" id="adminPwd" placeholder="Senha" style="width:100%;padding:.9rem;border:2px solid var(--border);border-radius:.8rem;font-size:1rem;margin-bottom:1rem;background:var(--bg);color:var(--text)" onkeypress="if(event.key==='Enter')doLogin()">
+          <button class="btn btn-primary btn-block" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+          <p id="loginErr" style="color:var(--danger);font-size:.85rem;margin-top:.8rem;min-height:1em"></p>
+        </div>
+      </div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="container" style="padding-top:1.5rem;padding-bottom:2rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
+        <h1 style="font-size:1.5rem"><i class="fas fa-tachometer-alt"></i> Painel Administrativo</h1>
+        <button class="btn" style="background:var(--danger);color:#fff" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('dash',this)"><i class="fas fa-chart-line"></i> Dashboard</button>
+        <button class="admin-tab" onclick="switchTab('produtos',this)"><i class="fas fa-box"></i> Produtos</button>
+        <button class="admin-tab" onclick="switchTab('pedidos',this)"><i class="fas fa-receipt"></i> Pedidos</button>
+        <button class="admin-tab" onclick="switchTab('mensagens',this)"><i class="fas fa-envelope"></i> Mensagens</button>
+        <button class="admin-tab" onclick="switchTab('integracoes',this)"><i class="fas fa-plug"></i> Integrações</button>
+        <button class="admin-tab" onclick="switchTab('ferramentas',this)"><i class="fas fa-tools"></i> Ferramentas</button>
+      </div>
+      <div id="adminContent"></div>
+    </div>`;
+  switchTab('dash', $('.admin-tab.active'));
+}
+window.doLogin = function(){
+  if($('#adminPwd').value === ADMIN_PASSWORD){
+    localStorage.setItem(K.AUTH,'1');
+    renderAdmin($('#page-admin'));
+    toast('Sessão iniciada');
+  } else { $('#loginErr').textContent = '❌ Senha incorreta'; }
+};
+window.doLogout = function(){ localStorage.removeItem(K.AUTH); navigate('admin'); toast('Sessão terminada'); };
+
+function switchTab(tab, btn){
+  $$('.admin-tab').forEach(t=>t.classList.remove('active')); if(btn) btn.classList.add('active');
+  const box = $('#adminContent'); if(!box) return;
+  if(tab==='dash') renderDash(box);
+  if(tab==='produtos') renderProdutosAdmin(box);
+  if(tab==='pedidos') renderPedidosAdmin(box);
+  if(tab==='mensagens') renderMensagensAdmin(box);
+  if(tab==='integracoes') renderIntegracoesAdmin(box);
+  if(tab==='ferramentas') renderFerramentasAdmin(box);
+}
+window.switchTab = switchTab;
+
+// ============ ADMIN: DASHBOARD ============
+function renderDash(box){
+  const total = state.products.length;
+  const publicados = state.products.filter(p=>p.published).length;
+  const stockBaixo = state.products.filter(p=>p.stock<10).length;
+  const receita = state.orders.reduce((s,o)=>s+o.total,0);
+  const msgNovas = state.msgs.filter(m=>m.status==='novo').length;
+  box.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-box"><div class="label">Receita</div><div class="value green">${fmtKz(receita)}</div></div>
+      <div class="stat-box"><div class="label">Pedidos</div><div class="value blue">${state.orders.length}</div></div>
+      <div class="stat-box"><div class="label">Produtos</div><div class="value blue">${publicados}/${total}</div></div>
+      <div class="stat-box"><div class="label">Stock crítico</div><div class="value orange">${stockBaixo}</div></div>
+      <div class="stat-box"><div class="label">Msgs novas</div><div class="value red">${msgNovas}</div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card"><h3><i class="fas fa-chart-line"></i> Receita últimos 30 dias</h3><canvas id="chartReceita"></canvas></div>
+      <div class="dash-card"><h3><i class="fas fa-chart-pie"></i> Pedidos por método</h3><canvas id="chartMetodo"></canvas></div>
+      <div class="dash-card"><h3><i class="fas fa-chart-bar"></i> Produtos por categoria</h3><canvas id="chartCats"></canvas></div>
+      <div class="dash-card"><h3><i class="fas fa-trophy"></i> Top produtos vendidos</h3><canvas id="chartTop"></canvas></div>
+    </div>
+    <div class="dash-card" style="margin-top:1rem"><h3><i class="fas fa-exclamation-triangle"></i> Stock crítico</h3>
+      ${stockBaixo ? `<ul style="padding-left:1.2rem">${state.products.filter(p=>p.stock<10).slice(0,10).map(p=>`<li><b>${esc(p.name)}</b> — <span style="color:var(--danger)">${p.stock} em stock</span></li>`).join('')}</ul>` : '<p style="color:var(--success)">✔ Sem produtos em stock crítico.</p>'}
+    </div>`;
+  // Gráficos
+  if(typeof Chart === 'undefined'){ setTimeout(()=>renderDash(box), 400); return; }
+  const dias = Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return d.toISOString().slice(0,10);});
+  const rec = dias.map(d=>state.orders.filter(o=>o.date.slice(0,10)===d).reduce((s,o)=>s+o.total,0));
+  const metodos = {}; state.orders.forEach(o=>{metodos[o.method]=(metodos[o.method]||0)+1;});
+  const catsCount = {}; state.products.forEach(p=>{catsCount[p.category]=(catsCount[p.category]||0)+1;});
+  const top = {}; state.orders.forEach(o=>o.items.forEach(i=>{top[i.name]=(top[i.name]||0)+i.qty;}));
+  const topArr = Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const pal = ['#0f4c81','#1fa2ff','#ffb703','#2a7a3a','#b3261e','#7a4fbf','#e76f51','#06a77d'];
+  Object.values(charts).forEach(c=>c&&c.destroy()); charts={};
+  charts.receita = new Chart($('#chartReceita'),{type:'line',data:{labels:dias.map(d=>d.slice(5)),datasets:[{label:'Receita',data:rec,borderColor:'#0f4c81',backgroundColor:'rgba(15,76,129,.12)',fill:true,tension:.3}]},options:{plugins:{legend:{display:false}},responsive:true,maintainAspectRatio:false}});
+  charts.metodo = new Chart($('#chartMetodo'),{type:'doughnut',data:{labels:Object.keys(metodos).length?Object.keys(metodos):['Sem pedidos'],datasets:[{data:Object.values(metodos).length?Object.values(metodos):[1],backgroundColor:pal}]},options:{responsive:true,maintainAspectRatio:false}});
+  charts.cats = new Chart($('#chartCats'),{type:'bar',data:{labels:Object.keys(catsCount).map(k=>CATEGORIES.find(c=>c.id===k)?.name||k),datasets:[{label:'Produtos',data:Object.values(catsCount),backgroundColor:'#1fa2ff'}]},options:{plugins:{legend:{display:false}},responsive:true,maintainAspectRatio:false}});
+  charts.top = new Chart($('#chartTop'),{type:'bar',data:{labels:topArr.map(t=>t[0].slice(0,20)),datasets:[{label:'Unidades',data:topArr.map(t=>t[1]),backgroundColor:'#ffb703'}]},options:{indexAxis:'y',plugins:{legend:{display:false}},responsive:true,maintainAspectRatio:false}});
+}
+
+// ============ ADMIN: PRODUTOS ============
+function renderProdutosAdmin(box){
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
+      <h2 style="font-size:1.1rem"><i class="fas fa-box"></i> Produtos</h2>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <input id="adminFilter" placeholder="Filtrar por nome/SKU..." style="padding:.5rem .8rem;border:1px solid var(--border);border-radius:8px;font-size:.85rem" oninput="renderProdutosTable()">
+        <button class="btn btn-success" onclick="openForm()"><i class="fas fa-plus"></i> Novo</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto"><table class="admin-table">
+      <thead><tr><th>Img</th><th>Nome</th><th>Categoria</th><th>Preço</th><th>Stock</th><th>Estado</th><th>Partilhado</th><th>Ações</th></tr></thead>
+      <tbody id="prodTableBody"></tbody>
+    </table></div>
+    <p style="margin-top:1rem;font-size:.85rem;color:var(--text-muted)">Total: <b id="prodCount"></b> produtos</p>
+  `;
+  renderProdutosTable();
+}
+window.renderProdutosTable = function(){
+  const q = ($('#adminFilter')?.value||'').toLowerCase();
+  const list = state.products.filter(p=>p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q));
+  $('#prodTableBody').innerHTML = list.map(p=>`
+    <tr>
+      <td><img src="${p.image}" onerror="this.src='assets/produtos/1.png'"></td>
+      <td><strong>${esc(p.name)}</strong><br><small>${p.sku}</small></td>
+      <td>${CATEGORIES.find(c=>c.id===p.category)?.name||p.category}</td>
+      <td>${p.promo?`<span style="color:var(--warning)">${fmtKz(p.promo)}</span><br><small style="text-decoration:line-through;color:var(--text-muted)">${fmtKz(p.price)}</small>`:fmtKz(p.price)}</td>
+      <td><span style="color:${p.stock<10?'var(--danger)':'var(--success)'}">${p.stock}</span></td>
+      <td><span style="padding:.15rem .5rem;border-radius:8px;font-size:.7rem;background:${p.published?'#d1e7dd':'#e2e3e5'}">${p.published?'Publicado':'Rascunho'}</span></td>
+      <td>${p.shared?'✓':'—'}</td>
+      <td>
+        <button class="btn-icon-sm" style="background:var(--warning);color:#fff" onclick="editProduct(${p.id})" title="Editar"><i class="fas fa-edit"></i></button>
+        <button class="btn-icon-sm" style="background:var(--success);color:#fff" onclick="togglePublicar(${p.id})" title="${p.published?'Despublicar':'Publicar'}"><i class="fas fa-${p.published?'eye-slash':'eye'}"></i></button>
+        <button class="btn-icon-sm" style="background:var(--primary-light);color:#fff" onclick="togglePartilhar(${p.id})" title="Partilhar"><i class="fas fa-share"></i></button>
+        <button class="btn-icon-sm" style="background:var(--danger);color:#fff" onclick="deleteProduct(${p.id})" title="Excluir"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+  $('#prodCount').textContent = list.length;
+};
+window.togglePublicar = function(id){ const p=state.products.find(x=>x.id===id); if(p){ p.published=!p.published; persist(); renderProdutosTable(); toast(p.published?'Publicado':'Despublicado'); } };
+window.togglePartilhar = function(id){ const p=state.products.find(x=>x.id===id); if(p){ p.shared=!p.shared; persist(); renderProdutosTable(); toast(p.shared?'Partilhado':'Deixou de partilhar'); } };
+window.deleteProduct = function(id){ if(!confirm('Eliminar este produto?')) return; state.products = state.products.filter(p=>p.id!==id); persist(); renderProdutosTable(); toast('Produto eliminado'); };
+window.openForm = function(id){
+  $('#formTitle').innerHTML = id?'<i class="fas fa-edit"></i> Editar Produto':'<i class="fas fa-plus"></i> Novo Produto';
+  $('#formId').value = id||'';
+  $('#formCategory').innerHTML = CATEGORIES.filter(c=>c.id!=='all').map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  if(id){
+    const p = state.products.find(x=>x.id===id);
+    if(p){
+      $('#formName').value=p.name; $('#formCategory').value=p.category; $('#formBrand').value=p.brand||'';
+      $('#formPrice').value=p.price; $('#formPromo').value=p.promo||''; $('#formStock').value=p.stock;
+      $('#formWarranty').value=p.warranty||''; $('#formImage').value=p.image; $('#formSpecs').value=p.specs||'';
+      $('#formDescription').value=p.description||''; $('#formPublished').value=p.published?'1':'0'; $('#formShared').value=p.shared?'1':'0';
+    }
+  } else {
+    ['formName','formBrand','formPrice','formPromo','formStock','formWarranty','formImage','formSpecs','formDescription'].forEach(k=>$('#'+k).value='');
+    $('#formCategory').value='cftv'; $('#formPublished').value='1'; $('#formShared').value='0';
+  }
+  $('#formModal').classList.add('active');
+};
+window.editProduct = (id)=>openForm(id);
+window.closeForm = ()=>$('#formModal').classList.remove('active');
+window.saveForm = function(){
+  const id = $('#formId').value;
+  const name = $('#formName').value.trim();
+  const price = parseInt($('#formPrice').value);
+  if(!name||!price){ toast('Preencha nome e preço'); return; }
+  const data = {
+    name, category:$('#formCategory').value, brand:$('#formBrand').value.trim()||'—',
+    price, promo:parseInt($('#formPromo').value)||null, stock:parseInt($('#formStock').value)||0,
+    warranty:$('#formWarranty').value.trim()||'1 ano',
+    image:$('#formImage').value.trim()||`assets/produtos/${(state.products.length%100)+1}.png`,
+    specs:$('#formSpecs').value.trim(), description:$('#formDescription').value.trim(),
+    published:$('#formPublished').value==='1', shared:$('#formShared').value==='1'
+  };
+  if(id){
+    const i = state.products.findIndex(p=>p.id===parseInt(id));
+    if(i>-1) state.products[i] = { ...state.products[i], ...data };
+  } else {
+    const newId = state.products.length?Math.max(...state.products.map(p=>p.id))+1:1;
+    state.products.push({ id:newId, sku:'SKU-'+String(newId).padStart(3,'0'), created:Date.now(), ...data });
+  }
+  persist(); closeForm(); renderProdutosTable(); toast('Guardado');
+};
+
+// ============ ADMIN: PEDIDOS ============
+function renderPedidosAdmin(box){
+  box.innerHTML = `
+    <h2 style="font-size:1.1rem;margin-bottom:1rem"><i class="fas fa-receipt"></i> Pedidos (${state.orders.length})</h2>
+    ${state.orders.length ? state.orders.map(o=>`
+      <div class="card" style="margin-bottom:.7rem">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem">
+          <strong>${o.id}</strong>
+          <small>${new Date(o.date).toLocaleString('pt-PT')}</small>
+          <span style="color:var(--success);font-weight:700">${fmtKz(o.total)}</span>
+          <span style="background:var(--primary-light);color:#fff;padding:.15rem .6rem;border-radius:20px;font-size:.72rem">${o.method}</span>
+          <select onchange="updateOrderStatus('${o.id}',this.value)" style="padding:.2rem;border:1px solid var(--border);border-radius:6px;font-size:.75rem">
+            ${['pendente','pago','preparacao','enviado','entregue','cancelado'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+          </select>
+        </div>
+        <div style="font-size:.82rem;color:var(--text-muted)">${o.items.map(i=>`• ${esc(i.name)} (x${i.qty}) — ${fmtKz(i.price*i.qty)}`).join('<br>')}</div>
+      </div>`).join('') : '<p style="color:var(--text-muted)">Nenhum pedido.</p>'}
+  `;
+}
+window.updateOrderStatus = function(id, status){ const o=state.orders.find(x=>x.id===id); if(o){o.status=status;persist();toast('Estado atualizado');} };
+
+// ============ ADMIN: MENSAGENS ============
+function renderMensagensAdmin(box){
+  box.innerHTML = `<h2 style="font-size:1.1rem;margin-bottom:1rem"><i class="fas fa-envelope"></i> Mensagens (${state.msgs.length})</h2>
+    ${state.msgs.length ? state.msgs.map(m=>`
+      <div class="card" style="margin-bottom:.7rem">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem">
+          <strong>${esc(m.nome)}</strong>
+          <small>${new Date(m.date).toLocaleString('pt-PT')}</small>
+          <span style="color:var(--primary-light)">${esc(m.telefone)}</span>
+          <span style="background:${m.status==='novo'?'#fff3cd':'#d1e7dd'};padding:.15rem .6rem;border-radius:20px;font-size:.72rem">${m.status}</span>
+        </div>
+        <p style="font-size:.85rem">${esc(m.mensagem)}</p>
+        <div style="margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap">
+          <button class="btn-icon-sm" style="background:var(--success);color:#fff;width:auto;padding:0 .7rem;font-size:.75rem" onclick="markMsg('${m.id}','respondido')">✓ Respondida</button>
+          <a href="https://wa.me/${(m.telefone||'').replace(/\D/g,'')}" target="_blank" class="btn-icon-sm" style="background:#25D366;color:#fff;width:auto;padding:0 .7rem;font-size:.75rem;text-decoration:none">💬 WhatsApp</a>
+          <button class="btn-icon-sm" style="background:var(--danger);color:#fff;width:auto;padding:0 .7rem;font-size:.75rem" onclick="delMsg('${m.id}')">Excluir</button>
+        </div>
+      </div>`).join('') : '<p style="color:var(--text-muted)">Sem mensagens.</p>'}`;
+}
+window.markMsg = function(id,status){ const m=state.msgs.find(x=>x.id===id); if(m){m.status=status;persist();renderMensagensAdmin($('#adminContent'));} };
+window.delMsg = function(id){ if(!confirm('Excluir?'))return; state.msgs=state.msgs.filter(m=>m.id!==id); persist(); renderMensagensAdmin($('#adminContent')); };
+
+// ============ ADMIN: INTEGRAÇÕES ============
+function renderIntegracoesAdmin(box){
+  box.innerHTML = `
+    <h2 style="font-size:1.1rem;margin-bottom:.5rem"><i class="fas fa-plug"></i> Centro de Integrações</h2>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1rem">Configuração de conectores. Em ambiente estático (Netlify) as credenciais ficam no cliente; para produção real, ligar ao backend.</p>
+    <div class="card-grid">
+      ${[
+        {id:'woocommerce',name:'WooCommerce',icon:'fa-shopping-cart'},
+        {id:'phc',name:'PHC',icon:'fa-database'},
+        {id:'primavera',name:'Primavera',icon:'fa-database'},
+        {id:'sap',name:'SAP B1',icon:'fa-server'},
+        {id:'shopify',name:'Shopify',icon:'fa-shopping-bag'},
+        {id:'moloni',name:'Moloni',icon:'fa-file-invoice'},
+      ].map(i=>{
+        const saved = state.integrations.find(x=>x.id===i.id);
+        return `<div class="card">
+          <div class="info-card-icon"><i class="fas ${i.icon}"></i></div>
+          <h3>${i.name}</h3>
+          <p style="margin-bottom:.6rem;font-size:.8rem">${saved?'✓ Configurado':'Não configurado'}</p>
+          <button class="btn btn-primary" style="padding:.4rem .9rem;font-size:.8rem" onclick="configInteg('${i.id}','${i.name}')"><i class="fas fa-cog"></i> Configurar</button>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+window.configInteg = function(id,name){
+  const endpoint = prompt(`Endpoint API ${name}:`, state.integrations.find(x=>x.id===id)?.endpoint||'https://api.'+id+'.com');
+  if(endpoint===null) return;
+  const token = prompt(`Token/Chave ${name}:`, '••••••••');
+  if(token===null) return;
+  const ex = state.integrations.find(x=>x.id===id);
+  if(ex){ ex.endpoint=endpoint; ex.token=token; ex.updated=Date.now(); }
+  else state.integrations.push({ id, name, endpoint, token, updated:Date.now() });
+  persist(); toast(`${name} configurado`); renderIntegracoesAdmin($('#adminContent'));
+};
+
+// ============ ADMIN: FERRAMENTAS ============
+function renderFerramentasAdmin(box){
+  box.innerHTML = `
+    <h2 style="font-size:1.1rem;margin-bottom:1rem"><i class="fas fa-tools"></i> Ferramentas</h2>
+    <div class="card-grid">
+      <div class="card"><h3>Exportar dados</h3><p style="margin:.5rem 0">Backup JSON de produtos, pedidos, mensagens.</p><button class="btn btn-primary" onclick="exportAll()"><i class="fas fa-download"></i> Exportar</button></div>
+      <div class="card"><h3>Exportar produtos CSV</h3><p style="margin:.5rem 0">Relatório de produtos em CSV.</p><button class="btn btn-primary" onclick="exportCSV('produtos')"><i class="fas fa-file-csv"></i> CSV</button></div>
+      <div class="card"><h3>Exportar pedidos CSV</h3><p style="margin:.5rem 0">Relatório de pedidos em CSV.</p><button class="btn btn-primary" onclick="exportCSV('pedidos')"><i class="fas fa-file-csv"></i> CSV</button></div>
+      <div class="card" style="border-left:3px solid var(--danger)"><h3 style="color:var(--danger)">Reset Total</h3><p style="margin:.5rem 0">Apagar todos os dados e restaurar.</p><button class="btn btn-danger" onclick="resetAll()"><i class="fas fa-bomb"></i> Reset</button></div>
+    </div>`;
+}
+window.exportAll = function(){
+  const data = { products:state.products, orders:state.orders, msgs:state.msgs, integrations:state.integrations, exportedAt:new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `dpedro-backup-${Date.now()}.json`; a.click();
+};
+window.exportCSV = function(tipo){
+  let rows = [], name = tipo;
+  if(tipo==='produtos'){
+    rows = [['ID','SKU','Nome','Categoria','Preço','Promo','Stock','Publicado','Partilhado']];
+    state.products.forEach(p=>rows.push([p.id,p.sku,p.name,CATEGORIES.find(c=>c.id===p.category)?.name||p.category,p.price,p.promo||'',p.stock,p.published?'Sim':'Não',p.shared?'Sim':'Não']));
+  } else {
+    rows = [['ID','Data','Método','Estado','Total','Itens']];
+    state.orders.forEach(o=>rows.push([o.id,new Date(o.date).toLocaleString('pt-PT'),o.method,o.status,o.total,o.items.map(i=>`${i.name} x${i.qty}`).join(' | ')]));
+  }
+  const csv = '\uFEFF' + rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${name}-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+};
+window.resetAll = function(){
+  if(!confirm('Apagar TODOS os dados e restaurar?')) return;
+  Object.values(K).forEach(k=>localStorage.removeItem(k));
+  location.reload();
+};
+
+// ============ IA FAQ ============
+const FAQ = [
+  { q:['quem somos','empresa','d.pedro','sobre'], a:'A D.PEDRO SOLUÇÕES, LDA. é uma empresa angolana de tecnologia, segurança eletrónica e energia, fundada em 2021. Estamos em Viana, Vila Flor, Luanda.' },
+  { q:['contacto','telefone','whatsapp','email','falar'], a:'📞 +244 946 299 834 · 📧 dpedroservice@gmail.com · WhatsApp direto no botão verde. Horário: Seg-Sex 8-18h, Sáb 8-13h.' },
+  { q:['horário','aberto','funciona'], a:'🕐 Seg-Sex: 8h00-18h00 · Sábado: 8h00-13h00. Suporte 24/7 via WhatsApp para clientes com contrato.' },
+  { q:['entrega','envio','prazo'], a:'🚚 Entregas em Luanda em 24-48h. Fora de Luanda combinamos por WhatsApp.' },
+  { q:['garantia'], a:'🛡️ Garantia de fábrica de 1 a 10 anos conforme o produto. Instalação com 1 ano de garantia.' },
+  { q:['pagamento','pagar','multicaixa'], a:'💳 Aceitamos transferência bancária, Multicaixa Express, dinheiro e pagamento faseado em projetos grandes.' },
+  { q:['erp','kanawasoft','sistema'], a:'💻 KanawaSoft ERP é o nosso sistema de gestão completo para Windows (PDV, Estoque, MRP, Financeiro, Fiscal AGT). A partir de 14.500 Kz. Visita a página ERP.' },
+  { q:['solar','energia','painel','inversor','bateria'], a:'☀️ Instalamos sistemas solares on-grid, off-grid e híbridos. Painéis 550W, inversores Growatt, baterias Pylontech. Orçamento gratuito.' },
+  { q:['cftv','câmara','camera','vigilância'], a:'📹 Câmaras IP e analógicas, 4K, visão noturna, IA. Marcas Hikvision e Dahua. Instalação e acesso remoto por APP.' },
+  { q:['alarme','intrusão'], a:'🔔 Alarmes com centrais Paradox, sensores de movimento, sirene e notificações em tempo real no telemóvel.' },
+  { q:['acesso','biometria','fechadura'], a:'🔐 Controlo de acesso biométrico, RFID, fechaduras eletrónicas e vídeo-porteiros para residências e empresas.' },
+  { q:['rede','wifi','switch','router'], a:'🌐 Redes estruturadas, switches gigabit TP-Link, routers Wi-Fi 6, cabeamento e racks.' },
+  { q:['manutenção','avaria','reparação'], a:'🔧 Manutenção preventiva e corretiva. Contratos com SLA. Peça assistência na página de Manutenção.' },
+  { q:['recrutamento','emprego','vaga','trabalhar'], a:'👥 Temos vagas para Técnico CFTV, Solar, Redes e Dev Web. Candidate-se na página Recrutamento.' },
+];
+let aiHistory = [];
+function toggleAI(){ $('#aiPanel').classList.toggle('open'); }
+function askAI(){
+  const inp = $('#aiInput'); const q = inp.value.trim(); if(!q) return;
+  addAIMsg(q, 'user'); inp.value='';
+  const m = q.toLowerCase();
+  const hit = FAQ.find(f=>f.q.some(k=>m.includes(k)));
+  setTimeout(()=>{
+    if(hit) addAIMsg(hit.a, 'bot');
+    else addAIMsg(`Não encontrei essa resposta na minha base. Vou encaminhar-te para o WhatsApp da empresa: <a href="https://wa.me/${WHATSAPP}" target="_blank">abrir WhatsApp →</a>`, 'bot');
+  }, 400);
+}
+function addAIMsg(text, type){
+  const div = document.createElement('div'); div.className = 'msg '+type; div.innerHTML = text;
+  $('#aiBody').appendChild(div); $('#aiBody').scrollTop = $('#aiBody').scrollHeight;
+}
+window.toggleAI = toggleAI; window.askAI = askAI;
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', ()=>{
+  loadState();
+  if(localStorage.getItem(K.THEME)==='dark') document.body.classList.add('dark');
+  updateCartBadge();
+  const start = (location.hash||'#inicio').replace('#','') || 'inicio';
+  navigate(PAGE_RENDERERS[start] ? start : 'inicio');
+  // PWA Service Worker inline
+  if('serviceWorker' in navigator && location.protocol !== 'file:'){
+    const sw = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open('dp-dyn').then(k=>k.put(e.request,c));return r;}).catch(()=>caches.match(e.request)));});`;
+    try{
+      const blob = new Blob([sw],{type:'application/javascript'});
+      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+    }catch(e){}
+  }
+});
+window.addEventListener('hashchange', ()=>{
+  const p = (location.hash||'#inicio').replace('#','');
+  if(PAGE_RENDERERS[p]) navigate(p);
+});
+</script>
+</body>
+</html>

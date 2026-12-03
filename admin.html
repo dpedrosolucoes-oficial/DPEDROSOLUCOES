@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — D.PEDRO SOLUÇÕES</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="https://i.ibb.co/hFnw5Br7/logo.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <div><span><i class="fas fa-lock"></i> Área Administrativa</span></div>
+  <div><a href="index.html"><i class="fas fa-home"></i> Voltar ao Site</a></div>
+</div>
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">DP</div>
+    <div class="logo-text">D.PEDRO SOLUÇÕES <small>ADMIN</small></div>
+  </a>
+</nav>
+
+<!-- LOGIN -->
+<div id="loginScreen" style="padding:2rem;">
+  <div style="max-width:400px;margin:4rem auto;background:var(--card);padding:3rem 2.5rem;border-radius:var(--radius);box-shadow:var(--shadow-lg);text-align:center;">
+    <i class="fas fa-lock" style="font-size:3rem;color:var(--primary);margin-bottom:1rem;"></i>
+    <h1 style="margin-bottom:1.5rem;color:var(--text);">Área Restrita</h1>
+    <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:.9rem;">Introduza a senha</p>
+    <input type="password" id="adminPassword" placeholder="Senha" style="width:100%;padding:.9rem;border:2px solid var(--border);border-radius:.8rem;font-size:1rem;margin-bottom:1rem;background:var(--bg);color:var(--text);font-family:inherit;">
+    <button class="btn btn-primary btn-block" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+    <div id="loginError" style="color:var(--danger);font-size:.85rem;margin-top:.8rem;"></div>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div id="adminPanel" style="display:none;padding:2rem 5%;">
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchTab('produtos',this)"><i class="fas fa-box"></i> Produtos</button>
+    <button class="admin-tab" onclick="switchTab('pedidos',this)"><i class="fas fa-receipt"></i> Pedidos</button>
+    <button class="admin-tab" onclick="switchTab('integracoes',this)"><i class="fas fa-plug"></i> Integrações</button>
+    <button class="admin-tab" onclick="switchTab('marketing',this)"><i class="fas fa-chart-line"></i> Marketing</button>
+    <button class="admin-tab" onclick="switchTab('pagamentos',this)"><i class="fas fa-credit-card"></i> Pagamentos</button>
+    <button class="admin-tab" onclick="switchTab('config',this)"><i class="fas fa-cog"></i> Configurações</button>
+  </div>
+
+  <div id="tabProdutos" class="admin-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+      <h2><i class="fas fa-box"></i> Produtos</h2>
+      <button class="btn btn-success" onclick="openForm()"><i class="fas fa-plus"></i> Novo Produto</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="label">Total</div><div class="value blue" id="statTotal">0</div></div>
+      <div class="stat-box"><div class="label">Em Stock</div><div class="value green" id="statStock">0</div></div>
+      <div class="stat-box"><div class="label">Esgotados</div><div class="value orange" id="statOut">0</div></div>
+      <div class="stat-box"><div class="label">Publicados</div><div class="value" id="statPublished" style="color:var(--primary);">0</div></div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="admin-table">
+        <thead><tr><th>Img</th><th>Nome</th><th>Categoria</th><th>Preço</th><th>Stock</th><th>Estado</th><th>Ações</th></tr></thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tabPedidos" class="admin-content" style="display:none;">
+    <h2><i class="fas fa-receipt"></i> Pedidos</h2>
+    <div id="ordersList" style="margin-top:1rem;"></div>
+  </div>
+
+  <div id="tabIntegracoes" class="admin-content" style="display:none;">
+    <h2><i class="fas fa-plug"></i> Centro de Integrações e Conectividade</h2>
+    <p style="color:var(--text-muted);margin-bottom:1.5rem;">Ligue APIs, ERPs e plataformas externas. O estado real é validado por teste contra o backend.</p>
+    <div id="integrationsGrid" class="card-grid"></div>
+  </div>
+
+  <div id="tabMarketing" class="admin-content" style="display:none;">
+    <h2><i class="fas fa-chart-line"></i> Marketing Digital</h2>
+    <div id="marketingKPIs" class="metric-grid" style="margin:1.5rem 0;"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+      <div class="info-card"><h3>Pedidos por Mês</h3><canvas id="chartOrders" style="width:100%;height:200px;"></canvas></div>
+      <div class="info-card"><h3>Evolução de Clientes</h3><canvas id="chartGrowth" style="width:100%;height:200px;"></canvas></div>
+      <div class="info-card"><h3>Vendas por Categoria</h3><canvas id="chartCats" style="width:100%;height:200px;"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tabPagamentos" class="admin-content" style="display:none;">
+    <h2><i class="fas fa-credit-card"></i> Formas de Pagamento</h2>
+    <div id="paymentsList" style="margin-top:1.5rem;"></div>
+  </div>
+
+  <div id="tabConfig" class="admin-content" style="display:none;">
+    <h2><i class="fas fa-cog"></i> Configurações Gerais</h2>
+    <div style="max-width:600px;margin-top:1.5rem;">
+      <div class="form-group"><label>Nome da Loja</label><input type="text" id="cfgStoreName"></div>
+      <button class="btn btn-primary" onclick="ADMIN.saveConfig()"><i class="fas fa-save"></i> Guardar</button>
+    </div>
+    <h3 style="margin-top:2rem;">Ferramentas</h3>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
+      <button class="btn btn-primary" onclick="exportAll()"><i class="fas fa-download"></i> Exportar Tudo</button>
+      <button class="btn btn-danger" onclick="resetAll()"><i class="fas fa-bomb"></i> Reset Total</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRODUTO -->
+<div class="modal" id="formModal">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2 id="formTitle"><i class="fas fa-plus"></i> Novo</h2><button onclick="closeForm()"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="formId">
+      <div class="form-group"><label>Nome *</label><input type="text" id="formName"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Categoria</label><select id="formCategory"></select></div>
+        <div class="form-group"><label>Marca</label><input type="text" id="formBrand"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Preço (Kz) *</label><input type="number" id="formPrice"></div>
+        <div class="form-group"><label>Promo (Kz)</label><input type="number" id="formPromo"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Stock</label><input type="number" id="formStock"></div>
+        <div class="form-group"><label>Garantia</label><input type="text" id="formWarranty"></div>
+      </div>
+      <div class="form-group"><label>Imagem (URL)</label><input type="text" id="formImage"></div>
+      <div class="form-group"><label>Especificações</label><input type="text" id="formSpecs"></div>
+      <div class="form-group"><label>Descrição</label><textarea id="formDescription" rows="3"></textarea></div>
+      <div class="form-group"><label>Estado</label><select id="formPublished"><option value="1">Publicado</option><option value="0">Rascunho</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" style="background:var(--bg);color:var(--text);" onclick="closeForm()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveForm()"><i class="fas fa-save"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL INTEGRAÇÃO -->
+<div class="modal" id="integrationFormModal">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2 id="intFormTitle"><i class="fas fa-cog"></i> Configurar</h2><button onclick="document.getElementById('integrationFormModal').classList.remove('active')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="intFormId">
+      <div class="form-group"><label>Endpoint</label><input type="text" id="intFormEndpoint" placeholder="https://api.exemplo.com"></div>
+      <div class="form-group"><label>Chave API / Token</label><input type="password" id="intFormApiKey" placeholder="••••••••"></div>
+      <p style="font-size:.8rem;color:var(--text-muted);">A chave nunca é exposta no frontend. É enviada de forma segura para o backend.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" style="background:var(--bg);color:var(--text);" onclick="document.getElementById('integrationFormModal').classList.remove('active')">Cancelar</button>
+      <button class="btn btn-primary" onclick="Integrations.saveConfig()"><i class="fas fa-save"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<a href="https://wa.me/244946299834" class="float-wpp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script src="assets/js/db.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/integrations.js"></script>
+<script src="assets/js/marketing.js"></script>
+<script src="assets/js/pwa.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

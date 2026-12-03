@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manutenção — D.PEDRO SOLUÇÕES</title>
+    <meta name="description" content="Serviços de manutenção preventiva e corretiva da D.PEDRO SOLUÇÕES. Suporte 24/7 e contratos anuais.">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="icon" type="image/png" href="https://i.ibb.co/hFnw5Br7/logo.jpg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- HEADER (colar bloco) -->
+
+<main class="container">
+    <div class="page-hero">
+        <div class="page-hero-content">
+            <div class="breadcrumb"><a href="index.html">Início</a><span>/</span><a href="empresa.html">Empresa</a><span>/</span>Manutenção</div>
+            <div class="badge"><i class="fas fa-tools"></i> Serviço técnico</div>
+            <h1>Manutenção</h1>
+            <p>Serviços de manutenção preventiva e corretiva para todos os sistemas instalados.</p>
+        </div>
+    </div>
+
+    <h2 class="section-title"><i class="fas fa-cogs"></i> Tipos de Manutenção</h2>
+    <div class="card-grid">
+        <div class="info-card">
+            <div class="info-card-icon"><i class="fas fa-calendar-check"></i></div>
+            <h3>Preventiva</h3>
+            <p>Planos periódicos de limpeza, verificação e calibração dos sistemas para evitar avarias e prolongar a vida útil dos equipamentos.</p>
+            <p style="margin-top:.5rem; font-size:.85rem; color:var(--primary-light);"><strong>Recomendado:</strong> a cada 3 ou 6 meses</p>
+        </div>
+        <div class="info-card">
+            <div class="info-card-icon"><i class="fas fa-wrench"></i></div>
+            <h3>Corretiva</h3>
+            <p>Intervenção rápida em caso de avaria, com diagnóstico, substituição de peças e testes de funcionamento.</p>
+            <p style="margin-top:.5rem; font-size:.85rem; color:var(--primary-light);"><strong>Resposta:</strong> 24 a 48 horas</p>
+        </div>
+        <div class="info-card">
+            <div class="info-card-icon"><i class="fas fa-headset"></i></div>
+            <h3>Suporte 24/7</h3>
+            <p>Assistência remota e presencial em situações urgentes, com linha directa para clientes com contrato.</p>
+            <p style="margin-top:.5rem; font-size:.85rem; color:var(--primary-light);"><strong>Disponibilidade:</strong> contínua</p>
+        </div>
+        <div class="info-card">
+            <div class="info-card-icon"><i class="fas fa-file-signature"></i></div>
+            <h3>Contratos</h3>
+            <p>Contratos anuais com SLA personalizado, prioridade de atendimento e visitas periódicas incluídas.</p>
+            <p style="margin-top:.5rem; font-size:.85rem; color:var(--primary-light);"><strong>Planos:</strong> Básico, Premium, Empresa</p>
+        </div>
+    </div>
+
+    <h2 class="section-title"><i class="fas fa-check-circle"></i> O que está incluído</h2>
+    <div class="card-grid">
+        <div class="info-card"><div class="info-card-icon"><i class="fas fa-video"></i></div><h3>CFTV</h3><p>Limpeza de lentes, verificação de gravações, atualização de firmware, teste de acesso remoto.</p></div>
+        <div class="info-card"><div class="info-card-icon"><i class="fas fa-solar-panel"></i></div><h3>Energia Solar</h3><p>Limpeza de painéis, verificação de inversores, teste de baterias e cablagens.</p></div>
+        <div class="info-card"><div class="info-card-icon"><i class="fas fa-fingerprint"></i></div><h3>Controlo de Acesso</h3><p>Verificação de fechaduras, atualização de utilizadores, teste de leitores biométricos.</p></div>
+        <div class="info-card"><div class="info-card-icon"><i class="fas fa-network-wired"></i></div><h3>Redes</h3><p>Teste de cablagem, verificação de switches, routers e pontos de acesso.</p></div>
+    </div>
+
+    <h2 class="section-title"><i class="fas fa-paper-plane"></i> Pedir Manutenção</h2>
+    <div style="background:rgba(255,255,255,0.85); border-radius:1.5rem; padding:2rem; max-width:700px;">
+        <form id="maintenanceForm" onsubmit="event.preventDefault(); requestMaintenance();">
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nome *</label>
+                    <input type="text" id="mtName" required placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Telefone *</label>
+                    <input type="tel" id="mtPhone" required placeholder="+244 9XX XXX XXX">
+                </div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> Localização do equipamento *</label>
+                <input type="text" id="mtLocation" required placeholder="Ex: Viana, Vila Flor">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-tools"></i> Tipo de equipamento *</label>
+                <select id="mtEquipment" required>
+                    <option value="">Selecione...</option>
+                    <option>CFTV / Câmaras</option>
+                    <option>Alarme</option>
+                    <option>Controlo de Acesso</option>
+                    <option>Sistema Solar</option>
+                    <option>Rede / Wi-Fi</option>
+                    <option>Outro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-exclamation-triangle"></i> Descrição do problema *</label>
+                <textarea id="mtDesc" rows="4" required placeholder="Descreva o problema ou serviço pretendido..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block"><i class="fab fa-whatsapp"></i> Pedir assistência</button>
+        </form>
+    </div>
+</main>
+
+<!-- FOOTER (colar bloco) -->
+
+<script>
+function requestMaintenance(){
+    const name = document.getElementById('mtName').value.trim();
+    const phone = document.getElementById('mtPhone').value.trim();
+    const location = document.getElementById('mtLocation').value.trim();
+    const equipment = document.getElementById('mtEquipment').value;
+    const desc = document.getElementById('mtDesc').value.trim();
+    if(!name || !phone || !location || !equipment || !desc){ alert('Preencha todos os campos obrigatórios'); return; }
+    let text = `*PEDIDO DE MANUTENÇÃO — D.PEDRO SOLUÇÕES*\n\n`;
+    text += `*Nome:* ${name}\n*Telefone:* ${phone}\n*Localização:* ${location}\n*Equipamento:* ${equipment}\n`;
+    text += `\n*Descrição:*\n${desc}`;
+    window.open('https://wa.me/244946299834?text=' + encodeURIComponent(text), '_blank');
+}
+</script>
+</body>
+</html>

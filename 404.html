@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Página não encontrada | D.PEDRO SOLUÇÕES</title>
+  <meta name="description" content="A página que procuras não existe ou foi movida.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="icon" type="image/png" href="https://i.ibb.co/hFnw5Br7/logo.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .error-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .error-wrap::before, .error-wrap::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .error-wrap::before {
+      width: 400px; height: 400px;
+      background: #fbbf24;
+      top: -100px; right: -100px;
+      animation: floatBlob 12s ease-in-out infinite;
+    }
+    .error-wrap::after {
+      width: 350px; height: 350px;
+      background: #10b981;
+      bottom: -120px; left: -80px;
+      animation: floatBlob 15s ease-in-out infinite reverse;
+    }
+    @keyframes floatBlob {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -20px) scale(1.1); }
+    }
+    .error-card {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 2rem;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+      animation: cardIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .error-code {
+      font-size: clamp(5rem, 15vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 40%, #fff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.3)); }
+      50% { filter: drop-shadow(0 0 40px rgba(251, 191, 36, 0.6)); }
+    }
+    .error-icon {
+      font-size: 3rem;
+      color: #fbbf24;
+      margin-bottom: 1rem;
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .error-card h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+    .error-card p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .error-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .error-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .error-btn.primary {
+      background: #fff;
+      color: #1e3a8a;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+    }
+    .error-btn.primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(255, 255, 255, 0.3);
+    }
+    .error-btn.ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .error-btn.ghost:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+    .error-btn.whatsapp {
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+    }
+    .error-btn.whatsapp:hover {
+      background: #20b859;
+      transform: translateY(-3px);
+    }
+    .error-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .error-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .error-links a:hover {
+      color: #fbbf24;
+    }
+    @media (max-width: 480px) {
+      .error-card { padding: 2rem 1.5rem; border-radius: 1.5rem; }
+      .error-actions { flex-direction: column; }
+      .error-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="error-wrap">
+  <div class="error-card">
+    <div class="error-icon"><i class="fas fa-compass"></i></div>
+    <div class="error-code">404</div>
+    <h1>Página não encontrada</h1>
+    <p>
+      A página que procuras não existe, foi movida ou o endereço está incorreto.
+      Verifica o URL ou volta ao início.
+    </p>
+
+    <div class="error-actions">
+      <a href="index.html" class="error-btn primary">
+        <i class="fas fa-home"></i> Voltar ao Início
+      </a>
+      <button class="error-btn ghost" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i> Página Anterior
+      </button>
+      <a href="https://wa.me/244946299834?text=Olá,%20tenho%20uma%20dúvida%20sobre%20o%20site" 
+         class="error-btn whatsapp" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i> Falar Connosco
+      </a>
+    </div>
+
+    <div class="error-links">
+      <a href="index.html#loja"><i class="fas fa-store"></i> Loja</a>
+      <a href="index.html#erp"><i class="fas fa-desktop"></i> KanawaSoft ERP</a>
+      <a href="index.html#contactos"><i class="fas fa-envelope"></i> Contactos</a>
+      <a href="index.html#empresa"><i class="fas fa-building"></i> Empresa</a>
+      <a href="admin.html"><i class="fas fa-lock"></i> Admin</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

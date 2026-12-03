@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos — D.PEDRO SOLUÇÕES</title>
+    <meta name="description" content="Contacte a D.PEDRO SOLUÇÕES. Estamos em Viana, Vila Flor, Luanda. Telefone, email e WhatsApp disponíveis.">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="icon" type="image/png" href="https://i.ibb.co/hFnw5Br7/logo.jpg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- HEADER (colar bloco) -->
+
+<main class="container">
+    <div class="page-hero">
+        <div class="page-hero-content">
+            <div class="breadcrumb"><a href="index.html">Início</a><span>/</span><a href="empresa.html">Empresa</a><span>/</span>Contactos</div>
+            <div class="badge"><i class="fas fa-address-book"></i> Fale connosco</div>
+            <h1>Contactos</h1>
+            <p>Estamos prontos para atender o seu pedido.</p>
+        </div>
+    </div>
+
+    <h2 class="section-title"><i class="fas fa-info-circle"></i> Informações de Contacto</h2>
+    <div class="card-grid">
+        <div class="info-card">
+            <div class="info-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Morada</h3>
+            <p>Viana, Vila Flor, Luanda<br>Rua Direita da Engevia</p>
+        </div>
+        <div class="info-card">
+            <div class="info-card-icon"><i class="fas fa-phone-alt"></i></div>
+            <h3>Telefones</h3>
+            <p><a href="tel:+244946299834" style="color:var(--primary-light); text-decoration:none;">+244 946 299 834</a><br><a href="tel:+244959777301" style="color:var(--primary-light); text-decoration:none;">+244 959 777 301</a></p>
+        </div>
+        <div class="info-card">
+            <div class="info-card-icon"><i class="fas fa-envelope"></i></div>
+            <h3>Email</h3>
+            <p><a href="mailto:dpedroservice@gmail.com" style="color:var(--primary-light); text-decoration:none;">dpedroservice@gmail.com</a></p>
+        </div>
+        <div class="info-card">
+            <div class="info-card-icon"><i class="fas fa-clock"></i></div>
+            <h3>Horário</h3>
+            <p>Seg-Sex: 8h00 - 17h00<br>Sáb: 8h00 - 13h00</p>
+        </div>
+    </div>
+
+    <h2 class="section-title"><i class="fas fa-share-alt"></i> Redes Sociais</h2>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;">
+        <a href="https://wa.me/244946299834" target="_blank" class="btn btn-success"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="https://www.linkedin.com/in/daniel-pedro-bb03872b5/" target="_blank" class="btn btn-primary"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="https://www.instagram.com/dpedro_solucoes/" target="_blank" class="btn btn-primary" style="background:#e1306c;"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="mailto:dpedroservice@gmail.com" class="btn btn-primary"><i class="fas fa-envelope"></i> Email</a>
+    </div>
+
+    <h2 class="section-title"><i class="fas fa-paper-plane"></i> Envie-nos uma mensagem</h2>
+    <div style="background:rgba(255,255,255,0.85); border-radius:1.5rem; padding:2rem; max-width:700px;">
+        <form id="contactForm" onsubmit="event.preventDefault(); sendContact();">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Nome *</label>
+                <input type="text" id="ctName" required placeholder="Seu nome completo">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Telefone *</label>
+                    <input type="tel" id="ctPhone" required placeholder="+244 9XX XXX XXX">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="ctEmail" placeholder="seu@email.com">
+                </div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> Assunto *</label>
+                <select id="ctSubject" required>
+                    <option value="">Selecione...</option>
+                    <option>Pedido de orçamento</option>
+                    <option>Suporte técnico</option>
+                    <option>Informações sobre produtos</option>
+                    <option>KanawaSoft ERP</option>
+                    <option>Parcerias</option>
+                    <option>Outro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-comment"></i> Mensagem *</label>
+                <textarea id="ctMsg" rows="5" required placeholder="Descreva a sua necessidade..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-success btn-block"><i class="fab fa-whatsapp"></i> Enviar via WhatsApp</button>
+        </form>
+    </div>
+</main>
+
+<!-- FOOTER (colar bloco) -->
+
+<script>
+function sendContact(){
+    const name = document.getElementById('ctName').value.trim();
+    const phone = document.getElementById('ctPhone').value.trim();
+    const email = document.getElementById('ctEmail').value.trim();
+    const subject = document.getElementById('ctSubject').value;
+    const msg = document.getElementById('ctMsg').value.trim();
+    if(!name || !phone || !subject || !msg){ alert('Preencha todos os campos obrigatórios'); return; }
+    let text = `*CONTACTO — D.PEDRO SOLUÇÕES*\n\n`;
+    text += `*Assunto:* ${subject}\n`;
+    text += `*Nome:* ${name}\n`;
+    text += `*Telefone:* ${phone}\n`;
+    if(email) text += `*Email:* ${email}\n`;
+    text += `\n*Mensagem:*\n${msg}`;
+    window.open('https://wa.me/244946299834?text=' + encodeURIComponent(text), '_blank');
+}
+</script>
+</body>
+</html>
