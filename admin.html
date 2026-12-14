@@ -97,6 +97,15 @@
     <div style="max-width:600px;margin-top:1.5rem;">
       <div class="form-group"><label>Nome da Loja</label><input type="text" id="cfgStoreName"></div>
       <div class="form-group"><label>Acréscimo padrão da loja (%)</label><input type="number" id="cfgDefaultMarkup" min="0" step="0.01" value="25"><small style="color:var(--text-muted);">Aplicado aos novos produtos quando não houver percentagem específica.</small></div>
+      <hr style="margin:1.5rem 0;border:0;border-top:1px solid var(--border)">
+      <h3>Promoções especiais</h3>
+      <p style="color:var(--text-muted);font-size:.85rem;margin:.4rem 0 1rem">Desconto fixo de 15% sobre o preço dos produtos durante o período definido. Não incide sobre a entrega ao cliente.</p>
+      <div class="form-group"><label><input type="checkbox" id="cfgCampaignEnabled" style="width:auto;margin-right:.5rem"> Ativar campanha de 15%</label></div>
+      <div class="form-group"><label>Nome da campanha</label><input type="text" id="cfgCampaignName" placeholder="Ex.: Promoção de Natal"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Data de início</label><input type="date" id="cfgCampaignStart"></div>
+        <div class="form-group"><label>Data de fim</label><input type="date" id="cfgCampaignEnd"></div>
+      </div>
       <button class="btn btn-primary" onclick="ADMIN.saveConfig()"><i class="fas fa-save"></i> Guardar</button>
     </div>
     <h3 style="margin-top:2rem;">Ferramentas</h3>
