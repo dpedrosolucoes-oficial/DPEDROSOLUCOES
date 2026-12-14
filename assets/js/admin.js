@@ -201,6 +201,11 @@
     const cfg = JSON.parse(localStorage.getItem('dpedro_config') || '{}');
     document.getElementById('cfgStoreName').value = cfg.storeName || 'D.PEDRO SOLUÇÕES';
     document.getElementById('cfgDefaultMarkup').value = DPEDRO.getPricingConfig().defaultMarkupPercent;
+    const campaign = JSON.parse(localStorage.getItem('dpedro_campaign_v1') || '{}');
+    document.getElementById('cfgCampaignEnabled').checked = campaign.enabled === true;
+    document.getElementById('cfgCampaignName').value = campaign.name || '';
+    document.getElementById('cfgCampaignStart').value = campaign.startDate || '';
+    document.getElementById('cfgCampaignEnd').value = campaign.endDate || '';
   }
 
   window.ADMIN = {
@@ -210,6 +215,18 @@
       if(!Number.isFinite(defaultMarkupPercent) || defaultMarkupPercent < 0){ alert('Informe um acréscimo padrão válido e não negativo.'); return; }
       DPEDRO.savePricingConfig({ defaultMarkupPercent });
       localStorage.setItem('dpedro_config', JSON.stringify(cfg));
+      const campaign = {
+        enabled: document.getElementById('cfgCampaignEnabled').checked,
+        name: document.getElementById('cfgCampaignName').value.trim(),
+        startDate: document.getElementById('cfgCampaignStart').value,
+        endDate: document.getElementById('cfgCampaignEnd').value,
+        discountPercent: 15
+      };
+      if(campaign.enabled && (!campaign.name || !campaign.startDate || !campaign.endDate || campaign.endDate < campaign.startDate)){
+        alert('Para ativar a campanha, informe nome e datas válidas.');
+        return;
+      }
+      localStorage.setItem('dpedro_campaign_v1', JSON.stringify(campaign));
       DPEDRO.toast('Configuração guardada', 'success');
     }
   };
