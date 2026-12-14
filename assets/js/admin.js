@@ -6,16 +6,24 @@
 
   let products = DPEDRO.loadProducts();
 
-  window.doLogin = function(){
-    const pwd = document.getElementById('adminPassword').value;
-    if(pwd === ADMIN_PASSWORD){
-      DPEDRO.setAdmin(true);
+  window.doLogin = async function(){
+    const email = document.getElementById('adminEmail')?.value.trim();
+    const password = document.getElementById('adminPassword')?.value;
+    const error = document.getElementById('loginError');
+    if (!email || !password) {
+      if (error) error.textContent = 'Introduza o email e a palavra-passe.';
+      return;
+    }
+    try {
+      await API.login(email, password);
+      const user = await API.me();
+      if (!user) throw new Error('Sessão não validada.');
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'block';
-      renderAdmin();
-      DPEDRO.toast('Login efetuado com sucesso', 'success');
-    } else {
-      document.getElementById('loginError').textContent = '❌ Senha incorreta';
+      await renderAdmin();
+      DPEDRO.toast('Autenticação segura concluída', 'success');
+    } catch (e) {
+      if (error) error.textContent = e.message || 'Não foi possível iniciar sessão.';
     }
   };
 
@@ -187,16 +195,20 @@
     }
   };
 
-  // Auto-login se já autenticado
-  document.addEventListener('DOMContentLoaded', () => {
-    if(DPEDRO.isAdmin()){
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'block';
-      renderAdmin();
-    }
-    // Enter na senha
+  // Restaurar sessão apenas após validação no backend.
+  document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('adminPassword')?.addEventListener('keypress', e => {
-      if(e.key === 'Enter') doLogin();
+      if (e.key === 'Enter') doLogin();
     });
+    try {
+      const user = await API.me();
+      if (user) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        await renderAdmin();
+      }
+    } catch {
+      // Sem sessão válida, manter o formulário de login visível.
+    }
   });
 })();
