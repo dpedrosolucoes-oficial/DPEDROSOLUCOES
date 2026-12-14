@@ -425,7 +425,7 @@ body.dark .msg.bot{background:#334155;color:#f1f5f9;}
 
 // ============ CONSTANTES ============
 const WHATSAPP = '244946299834';
-const ADMIN_PASSWORD = 'dpedro2026'; // Muda isto antes de publicar!
+// A autenticação administrativa é validada exclusivamente pelo backend.
 const K = { PRODUCTS:'dp_products_v1', CART:'dp_cart_v1', ORDERS:'dp_orders_v1', MSGS:'dp_msgs_v1', INTEG:'dp_integrations_v1', THEME:'dp_theme', AUTH:'dp_admin_auth' };
 
 const CATEGORIES = [
@@ -1051,7 +1051,8 @@ function renderAdmin(el){
         <div class="login-box">
           <i class="fas fa-lock" style="font-size:2.5rem;color:var(--primary-light);margin-bottom:1rem"></i>
           <h2 style="margin-bottom:1rem">Área Restrita</h2>
-          <input type="password" id="adminPwd" placeholder="Senha" style="width:100%;padding:.9rem;border:2px solid var(--border);border-radius:.8rem;font-size:1rem;margin-bottom:1rem;background:var(--bg);color:var(--text)" onkeypress="if(event.key==='Enter')doLogin()">
+          <input type="email" id="adminEmail" autocomplete="username" placeholder="Email de administrador" style="width:100%;padding:.9rem;border:2px solid var(--border);border-radius:.8rem;font-size:1rem;margin-bottom:.7rem;background:var(--bg);color:var(--text)">
+          <input type="password" id="adminPwd" autocomplete="current-password" placeholder="Palavra-passe" style="width:100%;padding:.9rem;border:2px solid var(--border);border-radius:.8rem;font-size:1rem;margin-bottom:1rem;background:var(--bg);color:var(--text)" onkeypress="if(event.key==='Enter')doLogin()">
           <button class="btn btn-primary btn-block" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Entrar</button>
           <p id="loginErr" style="color:var(--danger);font-size:.85rem;margin-top:.8rem;min-height:1em"></p>
         </div>
@@ -1076,14 +1077,36 @@ function renderAdmin(el){
     </div>`;
   switchTab('dash', $('.admin-tab.active'));
 }
-window.doLogin = function(){
-  if($('#adminPwd').value === ADMIN_PASSWORD){
-    localStorage.setItem(K.AUTH,'1');
+window.doLogin = async function(){
+  const input = $('#adminPwd');
+  const error = $('#loginErr');
+  if(!input || !input.value){ if(error) error.textContent = 'Introduza a palavra-passe.'; return; }
+  const button = document.querySelector('#page-admin .login-box button');
+  if(button) button.disabled = true;
+  try {
+    const response = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ email: (document.getElementById('adminEmail')?.value || '').trim(), password: input.value })
+    });
+    const data = await response.json().catch(() => ({}));
+    if(!response.ok) throw new Error(data.error || 'Não foi possível iniciar sessão.');
+    localStorage.setItem(K.AUTH, '1');
     renderAdmin($('#page-admin'));
-    toast('Sessão iniciada');
-  } else { $('#loginErr').textContent = '❌ Senha incorreta'; }
+    toast('Sessão iniciada com segurança.');
+  } catch (e) {
+    if(error) error.textContent = e.message || 'Falha de ligação ao servidor.';
+  } finally {
+    if(button) button.disabled = false;
+  }
 };
-window.doLogout = function(){ localStorage.removeItem(K.AUTH); navigate('admin'); toast('Sessão terminada'); };
+window.doLogout = async function(){
+  try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }); } catch (_) {}
+  localStorage.removeItem(K.AUTH);
+  navigate('admin');
+  toast('Sessão terminada.');
+};
 
 function switchTab(tab, btn){
   $$('.admin-tab').forEach(t=>t.classList.remove('active')); if(btn) btn.classList.add('active');
@@ -1377,6 +1400,14 @@ document.addEventListener('DOMContentLoaded', ()=>{
   updateCartBadge();
   const start = (location.hash||'#inicio').replace('#','') || 'inicio';
   navigate(PAGE_RENDERERS[start] ? start : 'inicio');
+  if(localStorage.getItem(K.AUTH)==='1'){
+    fetch('/api/auth/me', { credentials:'include' })
+      .then(r => { if(!r.ok) throw new Error('Sessão inválida'); return r.json(); })
+      .catch(() => {
+        localStorage.removeItem(K.AUTH);
+        if((location.hash || '').replace('#','') === 'admin') navigate('admin');
+      });
+  }
   // PWA Service Worker inline
   if('serviceWorker' in navigator && location.protocol !== 'file:'){
     const sw = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open('dp-dyn').then(k=>k.put(e.request,c));return r;}).catch(()=>caches.match(e.request)));});`;
