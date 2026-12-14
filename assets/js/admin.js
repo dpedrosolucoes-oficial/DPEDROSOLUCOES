@@ -2,7 +2,7 @@
 (function(){
   'use strict';
 
-  const ADMIN_PASSWORD = 'dpedro2026'; // Em produção: substituir por Supabase Auth + backend
+  const ADMIN_PASSWORD = null; // Login bloqueado até autenticação real no servidor.
 
   let products = DPEDRO.loadProducts();
 
@@ -189,6 +189,7 @@
 
   // Auto-login se já autenticado
   document.addEventListener('DOMContentLoaded', () => {
+    DPEDRO.setAdmin(false);
     if(DPEDRO.isAdmin()){
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'block';
