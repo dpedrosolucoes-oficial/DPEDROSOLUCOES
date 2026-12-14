@@ -21,7 +21,8 @@ const ExcelJS = require('exceljs');
 
 /* ---------- 0. CONFIGURAÇÃO ---------- */
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'inseguro-troca-isto';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET || JWT_SECRET.length < 32) throw new Error('JWT_SECRET deve estar definido e ter pelo menos 32 caracteres.');
 const JWT_EXPIRES = process.env.JWT_EXPIRES || '8h';
 const WHATSAPP = process.env.WHATSAPP_EMPRESA || '244946299834';
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads');
@@ -283,15 +284,18 @@ async function enviarEmail(opts) {
 async function garantirSuperAdmin() {
   const { rows } = await db.query('SELECT count(*) FROM admin_users');
   if (Number(rows[0].count) > 0) return;
-  const email = process.env.SUPER_ADMIN_EMAIL || 'admin@dpedro.co.ao';
-  const pass = process.env.SUPER_ADMIN_PASS || 'Admin2026!';
+  const email = process.env.SUPER_ADMIN_EMAIL;
+  const pass = process.env.SUPER_ADMIN_PASS;
+  if (!email || !pass || pass.length < 14) {
+    throw new Error('Defina SUPER_ADMIN_EMAIL e SUPER_ADMIN_PASS (mínimo 14 caracteres) antes do primeiro arranque.');
+  }
   const hash = await bcrypt.hash(pass, 12);
   await db.query(
     `INSERT INTO admin_users (nome, email, password_hash, role)
      VALUES ('Super Admin', $1, $2, 'super')`,
     [email.toLowerCase(), hash]
   );
-  console.log(`✔ Super admin criado: ${email} / ${pass}  (muda no 1º login)`);
+  console.log(`✔ Super admin criado: ${email}. Altere a palavra-passe após o primeiro acesso.`);
 }
 
 function extrairToken(req) {
