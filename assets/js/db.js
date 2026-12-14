@@ -70,11 +70,28 @@
   }
   function save(key, data){ localStorage.setItem(key, JSON.stringify(data)); }
 
+  const PRICING_KEY = 'dpedro_pricing_v1';
+  function getPricingConfig(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(PRICING_KEY) || '{}');
+      const value = Number(saved.defaultMarkupPercent);
+      return { defaultMarkupPercent: Number.isFinite(value) && value >= 0 ? value : 25 };
+    } catch(e) { return { defaultMarkupPercent: 25 }; }
+  }
+  function calculateSalePrice(acquisitionCost, markupPercent){
+    const cost = Number(acquisitionCost), markup = Number(markupPercent);
+    if (!Number.isFinite(cost) || cost < 0 || !Number.isFinite(markup) || markup < 0) return null;
+    return Math.round(cost * (1 + markup / 100));
+  }
+
   window.DPEDRO = window.DPEDRO_DB = {
     categories: CATEGORIES,
     productDefaults: PRODUCTS,
     integrationDefaults: INTEGRATIONS,
     keys: KEYS,
+    getPricingConfig,
+    savePricingConfig: (config) => save(PRICING_KEY, config),
+    calculateSalePrice,
     loadProducts: () => {
       const stored = load(KEYS.products, PRODUCTS);
       const known = new Set(stored.map(p => p.sku).filter(Boolean));
