@@ -437,6 +437,20 @@ const CATEGORIES = [
   { id:'acesso', name:'Acesso', icon:'fa-fingerprint' },
   { id:'informatica', name:'Informática', icon:'fa-laptop' },
   { id:'grafica', name:'Gráfica', icon:'fa-print' },
+  { id:'eletrica', name:'Material Elétrico', icon:'fa-bolt' },
+];
+
+// ============ CATÁLOGO PRATLEY ============
+// Preços e disponibilidade sob consulta; não foram fornecidos valores comerciais.
+const PRATLEY_PRODUCTS = [
+  {id:9001,sku:'PRATLEY-CG-GP',name:'Prensa-cabos para aplicações gerais',category:'eletrica',brand:'Pratley',price:null,promo:null,stock:null,warranty:'Conforme fabricante',image:'assets/produtos/1.png',specs:'Prensa-cabos ajustáveis SWA, Taper-Tech, Tufflon e versões para cabos especiais.',description:'Linha de prensa-cabos Pratley para aplicações elétricas gerais. Disponíveis em diferentes tamanhos, roscas e materiais. Consulte-nos para selecionar a referência adequada.',published:true,shared:false,quoteOnly:true},
+  {id:9002,sku:'PRATLEY-CG-EX',name:'Prensa-cabos para atmosferas explosivas',category:'eletrica',brand:'Pratley',price:null,promo:null,stock:null,warranty:'Conforme fabricante',image:'assets/produtos/1.png',specs:'Soluções Ex e, Ex d/e, flameproof e Enviro para áreas classificadas.',description:'Prensa-cabos para aplicações em atmosferas potencialmente explosivas. A seleção depende da zona, grupo, tipo de cabo e certificação exigida.',published:true,shared:false,quoteOnly:true},
+  {id:9003,sku:'PRATLEY-CX-GP',name:'Caixas de derivação e ligação',category:'eletrica',brand:'Pratley',price:null,promo:null,stock:null,warranty:'Conforme fabricante',image:'assets/produtos/1.png',specs:'Caixas Ezee-Fit, Econo, Bottom Entry, Rectangular e caixas metálicas.',description:'Caixas de ligação Pratley para instalações industriais e comerciais, com várias configurações de entradas e opções de tampa.',published:true,shared:false,quoteOnly:true},
+  {id:9004,sku:'PRATLEY-CX-EX',name:'Caixas de derivação à prova de explosão',category:'eletrica',brand:'Pratley',price:null,promo:null,stock:null,warranty:'Conforme fabricante',image:'assets/produtos/1.png',specs:'Caixas Ex d, Envirobox e caixas flameproof em diferentes configurações.',description:'Caixas para instalações em áreas classificadas, incluindo opções com montagem de terminais e acessórios. Consulte os requisitos técnicos antes da seleção.',published:true,shared:false,quoteOnly:true},
+  {id:9005,sku:'PRATLEY-ACC-CG',name:'Acessórios e kits para prensa-cabos',category:'eletrica',brand:'Pratley',price:null,promo:null,stock:null,warranty:'Conforme fabricante',image:'assets/produtos/1.png',specs:'Shrouds, locknuts, juntas, inner seals, adaptadores e kits de compressão.',description:'Acessórios para montagem, vedação e adaptação de prensa-cabos Pratley. Disponibilidade e compatibilidade sob consulta.',published:true,shared:false,quoteOnly:true},
+  {id:9006,sku:'PRATLEY-ACC-CX',name:'Acessórios para caixas de ligação',category:'eletrica',brand:'Pratley',price:null,promo:null,stock:null,warranty:'Conforme fabricante',image:'assets/produtos/1.png',specs:'Terminais, calhas, parafusos, conectores e acessórios de montagem.',description:'Componentes e acessórios para caixas de derivação e caixas para atmosferas explosivas.',published:true,shared:false,quoteOnly:true},
+  {id:9007,sku:'PRATLEY-TERM',name:'Terminais, conectores, lugs e ferrules',category:'eletrica',brand:'Pratley',price:null,promo:null,stock:null,warranty:'Conforme fabricante',image:'assets/produtos/1.png',specs:'Terminais de ligação, conectores, terminais tubulares, lugs e ferrules.',description:'Gama de componentes para ligação e terminação de condutores. Consulte-nos para dimensões, materiais e códigos de produto.',published:true,shared:false,quoteOnly:true},
+  {id:9008,sku:'PRATLEY-MISC',name:'Consumíveis e acessórios de instalação',category:'eletrica',brand:'Pratley',price:null,promo:null,stock:null,warranty:'Conforme fabricante',image:'assets/produtos/1.png',specs:'Retentores de cabos, fita de alta tensão, adesivos, vedantes e produtos de limpeza.',description:'Consumíveis e acessórios Pratley para trabalhos de instalação, isolamento, vedação e manutenção.',published:true,shared:false,quoteOnly:true},
 ];
 
 // ============ ESTADO ============
@@ -493,6 +507,8 @@ function seedProducts(){
 // ============ PERSISTÊNCIA ============
 function loadState(){
   state.products = load(K.PRODUCTS) || seedProducts();
+  const knownProductIds = new Set(state.products.map(p=>String(p.id)));
+  PRATLEY_PRODUCTS.forEach(p=>{ if(!knownProductIds.has(String(p.id))) state.products.push({...p,created:Date.now()}); });
   state.cart     = load(K.CART) || [];
   state.orders   = load(K.ORDERS) || [];
   state.msgs     = load(K.MSGS) || [];
@@ -611,23 +627,23 @@ window.setCategory = setCategory; window.toggleOfertas = toggleOfertas;
 function productCardHTML(p){
   const price = p.promo || p.price;
   const hasPromo = p.promo && p.promo < p.price;
-  const inStock = p.stock > 0;
+  const inStock = p.quoteOnly || p.stock > 0;
   const catName = CATEGORIES.find(c=>c.id===p.category)?.name || p.category;
   return `<div class="product-card">
-    <div class="product-image" onclick="openProduct(${p.id})">
+    <div class="product-image" ${p.quoteOnly?'':'onclick="openProduct('+p.id+')"'}>
       <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='assets/produtos/1.png'">
       ${hasPromo?'<span class="product-badge promo">PROMO</span>':''}
       ${!inStock?'<span class="product-badge out">ESGOTADO</span>':''}
     </div>
     <div class="product-info">
       <div class="product-cat">${catName}</div>
-      <h3 class="product-name" onclick="openProduct(${p.id})">${esc(p.name)}</h3>
+      <h3 class="product-name" ${p.quoteOnly?'':'onclick="openProduct('+p.id+')"'}>${esc(p.name)}</h3>
       <p class="product-specs">${esc(p.specs)}</p>
-      <div class="product-price"><span class="current">${fmtKz(price)}</span>${hasPromo?`<span class="old">${fmtKz(p.price)}</span>`:''}</div>
-      <div class="product-stock ${inStock?'in':'out'}"><i class="fas fa-${inStock?'check-circle':'times-circle'}"></i> ${inStock?`Stock: ${p.stock}`:'Esgotado'}</div>
+      <div class="product-price">${p.quoteOnly?'<span class="current">Preço sob consulta</span>':'<span class="current">'+fmtKz(price)+'</span>'+(hasPromo?'<span class="old">'+fmtKz(p.price)+'</span>':'')}</div>
+      <div class="product-stock ${p.quoteOnly||inStock?'in':'out'}"><i class="fas fa-${p.quoteOnly?'comment-dollar':(inStock?'check-circle':'times-circle')}"></i> ${p.quoteOnly?'Orçamento sob consulta':(inStock?`Stock: ${p.stock}`:'Esgotado')}</div>
       <div class="product-actions">
-        <button class="btn-add-cart" onclick="addToCart(${p.id},1)" ${!inStock?'disabled':''}><i class="fas fa-cart-plus"></i> ${inStock?'Adicionar':'Esgotado'}</button>
-        <button class="btn-view" onclick="openProduct(${p.id})"><i class="fas fa-eye"></i></button>
+        ${p.quoteOnly?`<a class="btn-add-cart" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, solicito cotação para '+p.name+' da Pratley. Por favor, enviem preço, disponibilidade e prazo de entrega.') }" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Solicitar orçamento</a>`:`<button class="btn-add-cart" onclick="addToCart(${p.id},1)" ${!inStock?'disabled':''}><i class="fas fa-cart-plus"></i> ${inStock?'Adicionar':'Esgotado'}</button>`}
+        ${p.quoteOnly?'':`<button class="btn-view" onclick="openProduct(${p.id})"><i class="fas fa-eye"></i></button>`}
       </div>
     </div>
   </div>`;
