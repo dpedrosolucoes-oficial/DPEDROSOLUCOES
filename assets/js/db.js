@@ -10,7 +10,8 @@
     { id:'redes', name:'Redes', icon:'fa-network-wired' },
     { id:'acesso', name:'Acesso', icon:'fa-fingerprint' },
     { id:'informatica', name:'Informática', icon:'fa-laptop' },
-    { id:'grafica', name:'Gráfica', icon:'fa-print' }
+    { id:'grafica', name:'Gráfica', icon:'fa-print' },
+    { id:'ferro-aco', name:'Ferro, Aço e Siderurgia', icon:'fa-industry' }
   ];
 
   const PRODUCTS = [
@@ -26,6 +27,13 @@
     { id:10, name:'Kit Alarme 4 Sensores', category:'seguranca', brand:'Paradox', price:75000, promo:68000, stock:7, warranty:'1 ano', image:'https://placehold.co/600x600/2563eb/white?text=Alarme', specs:'Central + 4 sensores + sirene', description:'Kit de alarme com sensores e sirene.', published:1 },
     { id:11, name:'Notebook Core i5', category:'informatica', brand:'HP', price:450000, promo:null, stock:3, warranty:'1 ano', image:'https://placehold.co/600x600/2563eb/white?text=Notebook', specs:'i5 · 8GB RAM · 256GB SSD', description:'Notebook para trabalho e estudo.', published:1 },
     { id:12, name:'Cartões de Visita (500un)', category:'grafica', brand:'D.PEDRO', price:25000, promo:20000, stock:50, warranty:'N/A', image:'https://placehold.co/600x600/2563eb/white?text=Cart%C3%B5es', specs:'500 unidades · 4/4 cores', description:'Impressão de cartões de visita.', published:1 }
+    { id:13, sku:'ACAIL-11500L0812', name:'Varão de Construção A500NR 8 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+8mm', specs:'A500NR · 8 mm · 12 m · preço por kg', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'11500L0812', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:14, sku:'ACAIL-11500L1012', name:'Varão de Construção A500NR 10 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+10mm', specs:'A500NR · 10 mm · 12 m · preço por kg', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'11500L1012', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:15, sku:'ACAIL-11500L1212', name:'Varão de Construção A500NR 12 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+12mm', specs:'A500NR · 12 mm · 12 m · preço por kg', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'11500L1212', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:16, sku:'ACAIL-2118', name:'Arame Recozido N.º 18 (1,2 mm)', category:'ferro-aco', brand:'ACAIL', price:1700, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Arame+Recozido', specs:'N.º 18 · 1,2 mm · preço por kg', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'2118', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:17, sku:'ACAIL-PRO30AQ50P', name:'Malha Sol AQ50 — Painel 6,00 × 2,40 m', category:'ferro-aco', brand:'ACAIL', price:95150, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Malha+AQ50', specs:'10 × 10 × 5 · painel 6,00 × 2,40 m', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'PRO30AQ50P', priceUnit:'UN', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:18, sku:'ACAIL-PRO30CQ38', name:'Malha Sol CQ38 — Rolo 50 × 2,4 m', category:'ferro-aco', brand:'ACAIL', price:276800, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Malha+CQ38', specs:'15 × 15 · espessura 3,8 mm · rolo 50 × 2,4 m', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'PRO30CQ38', priceUnit:'UN', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:19, sku:'ACAIL-40001600125', name:'Tubo Redondo 16 × 1,25 mm (5,80–6 m)', category:'ferro-aco', brand:'ACAIL', price:4476, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Tubo+Redondo', specs:'16 × 1,25 mm · comprimento 5,80–6 m', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'40001600125', priceUnit:'UN', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' }
   ];
 
   const INTEGRATIONS = [
@@ -64,7 +72,15 @@
     productDefaults: PRODUCTS,
     integrationDefaults: INTEGRATIONS,
     keys: KEYS,
-    loadProducts: () => load(KEYS.products, PRODUCTS),
+    loadProducts: () => {
+      const stored = load(KEYS.products, PRODUCTS);
+      const known = new Set(stored.map(p => p.sku).filter(Boolean));
+      const additions = PRODUCTS.filter(p => p.supplier === 'ACAIL Angola' && !known.has(p.sku));
+      if (!additions.length) return stored;
+      const merged = [...stored, ...additions];
+      save(KEYS.products, merged);
+      return merged;
+    },
     saveProducts: (list) => save(KEYS.products, list),
     loadIntegrations: () => load(KEYS.integrations, INTEGRATIONS),
     saveIntegrations: (list) => save(KEYS.integrations, list),
