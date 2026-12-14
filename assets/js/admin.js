@@ -111,7 +111,9 @@
         document.getElementById('formName').value = p.name || '';
         document.getElementById('formCategory').value = p.category || 'seguranca';
         document.getElementById('formBrand').value = p.brand || '';
-        document.getElementById('formPrice').value = p.price || '';
+        document.getElementById('formPrice').value = p.price ?? '';
+        document.getElementById('formCost').value = p.acquisitionCost ?? '';
+        document.getElementById('formMarkup').value = p.markupPercent ?? DPEDRO.getPricingConfig().defaultMarkupPercent;
         document.getElementById('formPromo').value = p.promo || '';
         document.getElementById('formStock').value = p.stock || 0;
         document.getElementById('formWarranty').value = p.warranty || '';
@@ -121,7 +123,8 @@
         document.getElementById('formPublished').value = p.published ? '1' : '0';
       }
     } else {
-      ['formName','formBrand','formPrice','formPromo','formStock','formWarranty','formImage','formSpecs','formDescription'].forEach(k => document.getElementById(k).value = '');
+      ['formName','formBrand','formPrice','formCost','formPromo','formStock','formWarranty','formImage','formSpecs','formDescription'].forEach(k => document.getElementById(k).value = '');
+      document.getElementById('formMarkup').value = DPEDRO.getPricingConfig().defaultMarkupPercent;
       document.getElementById('formCategory').value = 'seguranca';
       document.getElementById('formPublished').value = '1';
     }
@@ -133,13 +136,22 @@
   window.saveForm = function(){
     const id = document.getElementById('formId').value;
     const name = document.getElementById('formName').value.trim();
-    const price = parseInt(document.getElementById('formPrice').value);
-    if(!name || !price){ alert('Preencha nome e preço'); return; }
+    const enteredPrice = Number(document.getElementById('formPrice').value);
+    const acquisitionCostRaw = document.getElementById('formCost').value;
+    const acquisitionCost = acquisitionCostRaw === '' ? null : Number(acquisitionCostRaw);
+    const markupPercent = Number(document.getElementById('formMarkup').value);
+    if(!name || (acquisitionCost === null && (!Number.isFinite(enteredPrice) || enteredPrice <= 0))){ alert('Preencha o nome e informe o custo total ou o preço de venda.'); return; }
+    if(acquisitionCost !== null && (!Number.isFinite(acquisitionCost) || acquisitionCost < 0)){ alert('O custo total deve ser um valor válido e não negativo.'); return; }
+    if(!Number.isFinite(markupPercent) || markupPercent < 0){ alert('O acréscimo deve ser um valor válido e não negativo.'); return; }
+    const calculatedPrice = acquisitionCost !== null ? DPEDRO.calculateSalePrice(acquisitionCost, markupPercent) : enteredPrice;
+    if(!Number.isFinite(calculatedPrice) || calculatedPrice <= 0){ alert('Preço de venda inválido.'); return; }
     const data = {
       name,
       category: document.getElementById('formCategory').value,
       brand: document.getElementById('formBrand').value.trim(),
-      price,
+      price: calculatedPrice,
+      acquisitionCost,
+      markupPercent,
       promo: parseInt(document.getElementById('formPromo').value) || null,
       stock: parseInt(document.getElementById('formStock').value) || 0,
       warranty: document.getElementById('formWarranty').value.trim(),
@@ -188,11 +200,15 @@
   function loadConfig(){
     const cfg = JSON.parse(localStorage.getItem('dpedro_config') || '{}');
     document.getElementById('cfgStoreName').value = cfg.storeName || 'D.PEDRO SOLUÇÕES';
+    document.getElementById('cfgDefaultMarkup').value = DPEDRO.getPricingConfig().defaultMarkupPercent;
   }
 
   window.ADMIN = {
     saveConfig(){
       const cfg = { storeName: document.getElementById('cfgStoreName').value };
+      const defaultMarkupPercent = Number(document.getElementById('cfgDefaultMarkup').value);
+      if(!Number.isFinite(defaultMarkupPercent) || defaultMarkupPercent < 0){ alert('Informe um acréscimo padrão válido e não negativo.'); return; }
+      DPEDRO.savePricingConfig({ defaultMarkupPercent });
       localStorage.setItem('dpedro_config', JSON.stringify(cfg));
       DPEDRO.toast('Configuração guardada', 'success');
     }
