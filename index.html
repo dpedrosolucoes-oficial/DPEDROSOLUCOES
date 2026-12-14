@@ -303,6 +303,7 @@ body.dark .msg.bot{background:#334155;color:#f1f5f9;}
     <li><a class="nav-link" data-page="erp" onclick="navigate('erp')"><i class="fas fa-desktop"></i> KanawaSoft ERP</a></li>
     <li><a class="nav-link" data-page="empresa" onclick="navigate('empresa')"><i class="fas fa-building"></i> Empresa</a></li>
     <li><a class="nav-link" data-page="contactos" onclick="navigate('contactos')"><i class="fas fa-envelope"></i> Contactos</a></li>
+    <li><a class="nav-link" data-page="politica" onclick="navigate('politica')"><i class="fas fa-file-invoice"></i> Política comercial</a></li>
     <li><a class="nav-cart" onclick="openCart()"><i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cartBadge">0</span></a></li>
     <li><a class="btn-app" data-page="admin" onclick="navigate('admin')"><i class="fas fa-lock"></i> Admin</a></li>
   </ul>
@@ -315,6 +316,7 @@ body.dark .msg.bot{background:#334155;color:#f1f5f9;}
   <section class="page" id="page-erp"></section>
   <section class="page" id="page-empresa"></section>
   <section class="page" id="page-contactos"></section>
+  <section class="page" id="page-politica"></section>
   <section class="page" id="page-recrutamento"></section>
   <section class="page" id="page-indicar"></section>
   <section class="page" id="page-manutencao"></section>
@@ -514,6 +516,7 @@ const PAGE_RENDERERS = {
   erp: renderERP,
   empresa: renderEmpresa,
   contactos: renderContactos,
+  politica: renderPoliticaComercial,
   recrutamento: renderRecrutamento,
   indicar: renderIndicar,
   manutencao: renderManutencao,
@@ -1068,6 +1071,7 @@ function renderAdmin(el){
         <button class="admin-tab active" onclick="switchTab('dash',this)"><i class="fas fa-chart-line"></i> Dashboard</button>
         <button class="admin-tab" onclick="switchTab('produtos',this)"><i class="fas fa-box"></i> Produtos</button>
         <button class="admin-tab" onclick="switchTab('pedidos',this)"><i class="fas fa-receipt"></i> Pedidos</button>
+        <button class="admin-tab" onclick="switchTab('politica',this)"><i class="fas fa-percent"></i> Política comercial</button>
         <button class="admin-tab" onclick="switchTab('mensagens',this)"><i class="fas fa-envelope"></i> Mensagens</button>
         <button class="admin-tab" onclick="switchTab('integracoes',this)"><i class="fas fa-plug"></i> Integrações</button>
         <button class="admin-tab" onclick="switchTab('ferramentas',this)"><i class="fas fa-tools"></i> Ferramentas</button>
@@ -1091,11 +1095,82 @@ function switchTab(tab, btn){
   if(tab==='dash') renderDash(box);
   if(tab==='produtos') renderProdutosAdmin(box);
   if(tab==='pedidos') renderPedidosAdmin(box);
+  if(tab==='politica') renderPoliticaAdmin(box);
   if(tab==='mensagens') renderMensagensAdmin(box);
   if(tab==='integracoes') renderIntegracoesAdmin(box);
   if(tab==='ferramentas') renderFerramentasAdmin(box);
 }
 window.switchTab = switchTab;
+
+
+// ============ POLÍTICA COMERCIAL E CÁLCULO DE MÃO DE OBRA ============
+const LABOR_SERVICES = [
+  'Energia solar','Segurança eletrónica e videovigilância','Construção civil',
+  'Soldadura e estruturas metálicas','Máquinas e ferramentas','Gases industriais',
+  'Mobiliário e equipamentos','Cerâmica e revestimentos','Instalação e manutenção'
+];
+const LABOR_STORAGE_KEY = 'dpedro_labor_base_v1';
+function getLaborBase(){
+  try { return JSON.parse(localStorage.getItem(LABOR_STORAGE_KEY)||'{}'); }
+  catch(e){ return {}; }
+}
+function calculateLabor(base, mode){
+  const value = Math.max(0, Number(base)||0);
+  const rate = mode === 'store-purchase' ? 0.25 : 0.50;
+  const amount = value * rate;
+  return { base:value, adjustment:amount, final:mode === 'store-purchase' ? value-amount : value+amount, rate };
+}
+function fmtLaborKz(value){ return new Intl.NumberFormat('pt-AO',{style:'currency',currency:'AOA',maximumFractionDigits:0}).format(value); }
+function renderPoliticaComercial(el){
+  el.innerHTML = `
+    <div class="container" style="padding-top:2rem;padding-bottom:2rem">
+      <h2 class="section-title"><i class="fas fa-file-invoice-dollar"></i> Política comercial de produtos e serviços</h2>
+      <p class="section-subtitle">Condições aplicadas pela D.PEDRO SOLUÇÕES à mão de obra nos serviços técnicos.</p>
+      <div class="card-grid">
+        <article class="card"><div class="info-card-icon"><i class="fas fa-shopping-cart"></i></div><h3>Compra na nossa loja + serviço</h3><p><strong style="color:var(--success);font-size:1.4rem">25% de desconto</strong></p><p>O desconto incide exclusivamente sobre a mão de obra. Os preços dos produtos e materiais mantêm-se inalterados.</p></article>
+        <article class="card"><div class="info-card-icon"><i class="fas fa-tools"></i></div><h3>Apenas contratação do serviço</h3><p><strong style="color:var(--warning);font-size:1.4rem">50% de acréscimo</strong></p><p>O acréscimo incide exclusivamente sobre a mão de obra. Materiais fornecidos pelo cliente não são cobrados pela empresa.</p></article>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3><i class="fas fa-calculator"></i> Simulador ilustrativo de mão de obra</h3>
+        <p style="margin:.5rem 0 1rem;color:var(--text-muted)">Introduza o valor-base da mão de obra para visualizar a regra aplicável. O valor final será confirmado no orçamento.</p>
+        <div class="form-row">
+          <div class="form-group"><label>Valor-base da mão de obra (Kz)</label><input id="laborSimBase" type="number" min="0" step="1" value="100000" oninput="updateLaborSimulation()"></div>
+          <div class="form-group"><label>Situação do cliente</label><select id="laborSimMode" onchange="updateLaborSimulation()"><option value="store-purchase">Comprou os materiais na nossa loja</option><option value="service-only">Solicitou apenas o serviço</option></select></div>
+        </div>
+        <div id="laborSimResult" style="background:var(--bg);border-radius:12px;padding:1rem;font-weight:700"></div>
+      </div>
+      <div class="card" style="margin-top:1rem"><h3>Discriminação no orçamento e na fatura</h3><ul style="padding-left:1.2rem;margin-top:.7rem;line-height:1.9;color:var(--text-muted)"><li>Produtos e materiais, com preços próprios.</li><li>Mão de obra-base.</li><li>Desconto de 25% ou acréscimo de 50%, apenas na mão de obra.</li><li>Deslocação, impostos e outros encargos em linhas separadas, quando aplicáveis.</li><li>Total final e condições de pagamento.</li></ul></div>
+    </div>`;
+  updateLaborSimulation();
+}
+window.updateLaborSimulation = function(){
+  const base = Number(document.getElementById('laborSimBase')?.value||0);
+  const mode = document.getElementById('laborSimMode')?.value||'store-purchase';
+  const result = calculateLabor(base,mode);
+  const box = document.getElementById('laborSimResult');
+  if(box) box.innerHTML = `Mão de obra-base: ${fmtLaborKz(result.base)}<br>${mode==='store-purchase'?'Desconto de 25%':'Acréscimo de 50%'}: ${fmtLaborKz(result.adjustment)}<br><span style="font-size:1.15rem;color:var(--success)">Mão de obra final: ${fmtLaborKz(result.final)}</span>`;
+};
+function renderPoliticaAdmin(box){
+  const saved = getLaborBase();
+  box.innerHTML = `
+    <h2 style="font-size:1.1rem;margin-bottom:.5rem"><i class="fas fa-percent"></i> Política comercial e mão de obra</h2>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1rem">Ajuste o valor-base da mão de obra por categoria. As percentagens comerciais são fixas: −25% para compras na loja e +50% para contratação apenas do serviço.</p>
+    <div class="card" style="margin-bottom:1rem"><div class="form-row"><div><strong>Compra de produtos na loja + serviço</strong><p style="color:var(--success);font-weight:700">25% de desconto apenas na mão de obra</p></div><div><strong>Apenas contratação do serviço</strong><p style="color:var(--warning);font-weight:700">50% de acréscimo apenas na mão de obra</p></div></div></div>
+    <div class="card"><h3 style="margin-bottom:1rem">Valores-base por categoria (Kz)</h3>
+      ${LABOR_SERVICES.map((name,i)=>`<div class="form-row" style="align-items:center;border-bottom:1px solid var(--border);padding:.55rem 0"><label for="laborBase${i}">${name}</label><input id="laborBase${i}" type="number" min="0" step="1" placeholder="Definir valor-base" value="${saved[name]??''}"></div>`).join('')}
+      <button class="btn btn-primary" style="margin-top:1rem" onclick="saveLaborBases()"><i class="fas fa-save"></i> Guardar valores-base</button>
+      <p style="font-size:.78rem;color:var(--text-muted);margin-top:.8rem">Nota técnica: nesta versão, estes valores ficam guardados no armazenamento local deste navegador. Para sincronização entre administradores/dispositivos, histórico central e emissão fiscal, será necessária integração com backend e base de dados.</p>
+    </div>`;
+}
+window.saveLaborBases = function(){
+  const values = {};
+  LABOR_SERVICES.forEach((name,i)=>{
+    const raw = document.getElementById('laborBase'+i)?.value;
+    if(raw!=='' && raw!==undefined){ const n=Number(raw); if(Number.isFinite(n)&&n>=0) values[name]=n; }
+  });
+  localStorage.setItem(LABOR_STORAGE_KEY,JSON.stringify(values));
+  toast('Valores-base guardados neste navegador');
+};
 
 // ============ ADMIN: DASHBOARD ============
 function renderDash(box){
