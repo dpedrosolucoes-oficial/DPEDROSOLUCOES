@@ -929,7 +929,7 @@ const DEFAULT_PRODUCTS = [
 const STORAGE_PRODUCTS = 'dpedro_products';
 const STORAGE_CART = 'dpedro_cart';
 const STORAGE_ORDERS = 'dpedro_orders';
-const ADMIN_PASSWORD = 'dpedro2026';
+const ADMIN_PASSWORD = null; // Login bloqueado até existir autenticação segura no servidor.
 
 /* ---------- ESTADO ---------- */
 let products = loadProducts();
@@ -980,7 +980,7 @@ function navigate(page){
   window.scrollTo({top:0,behavior:'smooth'});
   if(page==='loja'){ renderCategories(); filterProducts(); }
   if(page==='inicio'){ renderFeatured(); }
-  if(page==='admin'){ if(localStorage.getItem('dpedro_admin')==='true'){ document.getElementById('loginScreen').style.display='none'; document.getElementById('adminPanel').style.display='block'; renderAdmin(); } }
+  if(page==='admin'){ localStorage.removeItem('dpedro_admin'); document.getElementById('loginScreen').style.display='block'; document.getElementById('adminPanel').style.display='none'; }
   // Fecha mega-menus no mobile
   if(window.innerWidth<768){ document.querySelectorAll('.mega-menu').forEach(m=>m.style.display=''); }
 }
@@ -1487,7 +1487,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   // Tema guardado
   if(localStorage.getItem('dpedro_theme')==='dark') document.body.classList.add('dark');
   // Admin já autenticado
-  if(localStorage.getItem('dpedro_admin')==='true'){
+  if(false && localStorage.getItem('dpedro_admin')==='true'){
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminPanel').style.display = 'block';
   }
