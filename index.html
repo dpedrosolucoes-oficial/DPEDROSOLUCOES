@@ -1393,13 +1393,9 @@ document.addEventListener('DOMContentLoaded', ()=>{
   updateCartBadge();
   const start = (location.hash||'#inicio').replace('#','') || 'inicio';
   navigate(PAGE_RENDERERS[start] ? start : 'inicio');
-  // PWA Service Worker inline
+  // Regista o Service Worker versionado do repositório.
   if('serviceWorker' in navigator && location.protocol !== 'file:'){
-    const sw = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open('dp-dyn').then(k=>k.put(e.request,c));return r;}).catch(()=>caches.match(e.request)));});`;
-    try{
-      const blob = new Blob([sw],{type:'application/javascript'});
-      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
-    }catch(e){}
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
   }
 });
 window.addEventListener('hashchange', ()=>{
