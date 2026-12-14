@@ -437,6 +437,7 @@ const CATEGORIES = [
   { id:'acesso', name:'Acesso', icon:'fa-fingerprint' },
   { id:'informatica', name:'Informática', icon:'fa-laptop' },
   { id:'grafica', name:'Gráfica', icon:'fa-print' },
+  { id:'ferro-aco', name:'Ferro, Aço e Siderurgia', icon:'fa-industry' },
 ];
 
 // ============ ESTADO ============
@@ -462,37 +463,30 @@ function toast(msg){
 
 // ============ SEED 100 PRODUTOS ============
 function seedProducts(){
-  const cats = CATEGORIES.filter(c=>c.id!=='all');
-  const list = [];
-  for (let i=1; i<=100; i++){
-    const cat = cats[i % cats.length];
-    const price = 5000 + i*450;
-    const promo = i % 4 === 0 ? Math.round(price*0.85) : null;
-    const stock = i % 13 === 0 ? 0 : 5 + (i%40);
-    list.push({
-      id:i,
-      sku:`SKU-${String(i).padStart(3,'0')}`,
-      name:`Produto ${i} — ${cat.name}`,
-      category:cat.id,
-      brand:['Hikvision','Dahua','TP-Link','JA Solar','Growatt','HP','ZKTeco','Samsung'][i%8],
-      price,
-      promo,
-      stock,
-      warranty:(i%3===0?'2 anos':'1 ano'),
-      image:`assets/produtos/${i}.png`,
-      specs:`Modelo DP-${i} · Alta qualidade · Garantia ${(i%3===0?'2 anos':'1 ano')}`,
-      description:`Descrição do produto ${i} da categoria ${cat.name}. Produto profissional com garantia e suporte técnico D.PEDRO.`,
-      published: i % 7 !== 0, // alguns em rascunho
-      shared: i % 5 === 0,
-      created:Date.now() - i*3600000,
-    });
-  }
-  return list;
+  // Apenas registos recebidos de fornecedores entram como rascunho.
+  // Não publicar preços nem disponibilidade sem validação comercial.
+  return [
+    { id:1001, sku:'ACAIL-11500L0812', name:'Varão de Construção A500NR 8 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+8mm', specs:'A500NR · 8 mm · 12 m · preço por kg', description:'Preço de fornecedor sem IVA, recebido em 14/12/2026; data de início indicada na tabela: 25/05/2026. Confirmar preço e disponibilidade antes de publicar.', published:false, shared:false, supplier:'ACAIL Angola', supplierSku:'11500L0812', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:1002, sku:'ACAIL-11500L1012', name:'Varão de Construção A500NR 10 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+10mm', specs:'A500NR · 10 mm · 12 m · preço por kg', description:'Preço de fornecedor sem IVA, recebido em 14/12/2026; data de início indicada na tabela: 25/05/2026. Confirmar preço e disponibilidade antes de publicar.', published:false, shared:false, supplier:'ACAIL Angola', supplierSku:'11500L1012', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:1003, sku:'ACAIL-11500L1212', name:'Varão de Construção A500NR 12 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+12mm', specs:'A500NR · 12 mm · 12 m · preço por kg', description:'Preço de fornecedor sem IVA, recebido em 14/12/2026; data de início indicada na tabela: 25/05/2026. Confirmar preço e disponibilidade antes de publicar.', published:false, shared:false, supplier:'ACAIL Angola', supplierSku:'11500L1212', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:1004, sku:'ACAIL-2118', name:'Arame Recozido N.º 18 (1,2 mm)', category:'ferro-aco', brand:'ACAIL', price:1700, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Arame+Recozido', specs:'N.º 18 · 1,2 mm · preço por kg', description:'Preço de fornecedor sem IVA, recebido em 14/12/2026; data de início indicada na tabela: 25/05/2026. Confirmar preço e disponibilidade antes de publicar.', published:false, shared:false, supplier:'ACAIL Angola', supplierSku:'2118', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:1005, sku:'ACAIL-PRO30AQ50P', name:'Malha Sol AQ50 — Painel 6,00 × 2,40 m', category:'ferro-aco', brand:'ACAIL', price:95150, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Malha+AQ50', specs:'10 × 10 × 5 · painel 6,00 × 2,40 m', description:'Preço de fornecedor sem IVA, recebido em 14/12/2026; data de início indicada na tabela: 25/05/2026. Confirmar preço e disponibilidade antes de publicar.', published:false, shared:false, supplier:'ACAIL Angola', supplierSku:'PRO30AQ50P', priceUnit:'UN', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:1006, sku:'ACAIL-PRO30CQ38', name:'Malha Sol CQ38 — Rolo 50 × 2,4 m', category:'ferro-aco', brand:'ACAIL', price:276800, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Malha+CQ38', specs:'15 × 15 · espessura 3,8 mm · rolo 50 × 2,4 m', description:'Preço de fornecedor sem IVA, recebido em 14/12/2026; data de início indicada na tabela: 25/05/2026. Confirmar preço e disponibilidade antes de publicar.', published:false, shared:false, supplier:'ACAIL Angola', supplierSku:'PRO30CQ38', priceUnit:'UN', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
+    { id:1007, sku:'ACAIL-40001600125', name:'Tubo Redondo 16 × 1,25 mm (5,80–6 m)', category:'ferro-aco', brand:'ACAIL', price:4476, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Tubo+Redondo', specs:'16 × 1,25 mm · comprimento 5,80–6 m', description:'Preço de fornecedor sem IVA, recebido em 14/12/2026; data de início indicada na tabela: 25/05/2026. Confirmar preço e disponibilidade antes de publicar.', published:false, shared:false, supplier:'ACAIL Angola', supplierSku:'40001600125', priceUnit:'UN', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' }
+  ];
 }
 
 // ============ PERSISTÊNCIA ============
 function loadState(){
-  state.products = load(K.PRODUCTS) || seedProducts();
+  const savedProducts = load(K.PRODUCTS);
+  // Remover apenas os produtos fictícios criados pela antiga demonstração (SKU-001…SKU-100).
+  state.products = Array.isArray(savedProducts)
+    ? savedProducts.filter(p => !(typeof p.sku === 'string' && /^SKU-\d{3}$/.test(p.sku) && /^Produto \d+ — /.test(p.name || '')))
+    : seedProducts();
+  // Importar uma única vez os rascunhos ACAIL sem substituir produtos reais já existentes.
+  const knownSkus = new Set(state.products.map(p => p.sku).filter(Boolean));
+  const supplierDrafts = seedProducts().filter(p => p.supplier === 'ACAIL Angola' && !knownSkus.has(p.sku));
+  state.products.push(...supplierDrafts);
   state.cart     = load(K.CART) || [];
   state.orders   = load(K.ORDERS) || [];
   state.msgs     = load(K.MSGS) || [];
