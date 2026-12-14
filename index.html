@@ -10,9 +10,9 @@
 <meta property="og:description" content="Tecnologia, Segurança & Energia + KanawaSoft ERP">
 <meta property="og:image" content="assets/produtos/1.png">
 <link rel="icon" href="assets/produtos/1.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest.json">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" media="print" onload="this.media='all'">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 /* ============ RESET E VARIÁVEIS ============ */
 :root{
@@ -425,7 +425,7 @@ body.dark .msg.bot{background:#334155;color:#f1f5f9;}
 
 // ============ CONSTANTES ============
 const WHATSAPP = '244946299834';
-const ADMIN_PASSWORD = 'dpedro2026'; // Muda isto antes de publicar!
+const ADMIN_PASSWORD = null; // Login bloqueado até existir autenticação segura no servidor.
 const K = { PRODUCTS:'dp_products_v1', CART:'dp_cart_v1', ORDERS:'dp_orders_v1', MSGS:'dp_msgs_v1', INTEG:'dp_integrations_v1', THEME:'dp_theme', AUTH:'dp_admin_auth' };
 
 const CATEGORIES = [
@@ -1059,7 +1059,7 @@ function renderAjuda(el){
 }
 
 // ============ RENDER: ADMIN ============
-function isAdmin(){ return localStorage.getItem(K.AUTH)==='1'; }
+function isAdmin(){ return false; }
 function renderAdmin(el){
   if(!isAdmin()){
     el.innerHTML = `
