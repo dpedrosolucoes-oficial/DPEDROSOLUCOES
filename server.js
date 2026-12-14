@@ -21,7 +21,10 @@ const ExcelJS = require('exceljs');
 
 /* ---------- 0. CONFIGURAÇÃO ---------- */
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'inseguro-troca-isto';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET || JWT_SECRET.length < 32) {
+  throw new Error('JWT_SECRET é obrigatório e deve ter pelo menos 32 caracteres. Configure a variável de ambiente antes de iniciar o servidor.');
+}
 const JWT_EXPIRES = process.env.JWT_EXPIRES || '8h';
 const WHATSAPP = process.env.WHATSAPP_EMPRESA || '244946299834';
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads');
@@ -283,15 +286,18 @@ async function enviarEmail(opts) {
 async function garantirSuperAdmin() {
   const { rows } = await db.query('SELECT count(*) FROM admin_users');
   if (Number(rows[0].count) > 0) return;
-  const email = process.env.SUPER_ADMIN_EMAIL || 'admin@dpedro.co.ao';
-  const pass = process.env.SUPER_ADMIN_PASS || 'Admin2026!';
+  const email = process.env.SUPER_ADMIN_EMAIL;
+  const pass = process.env.SUPER_ADMIN_PASS;
+  if (!email || !pass || pass.length < 14) {
+    throw new Error('Configure SUPER_ADMIN_EMAIL e SUPER_ADMIN_PASS (mínimo 14 caracteres) antes de criar o primeiro administrador.');
+  }
   const hash = await bcrypt.hash(pass, 12);
   await db.query(
     `INSERT INTO admin_users (nome, email, password_hash, role)
      VALUES ('Super Admin', $1, $2, 'super')`,
     [email.toLowerCase(), hash]
   );
-  console.log(`✔ Super admin criado: ${email} / ${pass}  (muda no 1º login)`);
+  console.log(`✔ Conta inicial de administrador criada para: ${email}.`);
 }
 
 function extrairToken(req) {
@@ -1100,9 +1106,9 @@ app.post('/api/auth/login', loginLimit, async (req, res) => {
     secure: process.env.NODE_ENV === 'production',
     maxAge: 8 * 60 * 60 * 1000,
   });
-  res.json({ ok: true, user: { id: u.id, nome: u.nome, email: u.email, role: u.role }, token });
+  res.json({ ok: true, user: { id: u.id, nome: u.nome, email: u.email, role: u.role } });
 });
-app.post('/api/auth/logout', (req, res) => { res.clearCookie('admin_token'); res.json({ ok: true }); });
+app.post('/api/auth/logout', (req, res) => { res.clearCookie('admin_token', { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' }); res.json({ ok: true }); });
 app.get('/api/auth/me', requireAdmin, async (req, res) => {
   const { rows } = await db.query(
     'SELECT id,nome,email,role,last_login FROM admin_users WHERE id=$1', [req.user.sub]);
