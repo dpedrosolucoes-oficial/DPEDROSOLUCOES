@@ -198,16 +198,29 @@
     }
   };
 
-  // Auto-login se já autenticado
+  // Restaurar a interface apenas depois de validar a sessão no servidor.
   document.addEventListener('DOMContentLoaded', () => {
     if(DPEDRO.isAdmin()){
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'block';
-      renderAdmin();
+      fetch('/api/auth/me', { credentials: 'include' })
+        .then(response => {
+          if(!response.ok) throw new Error('Sessão inválida');
+          return response.json();
+        })
+        .then(() => {
+          document.getElementById('loginScreen').style.display = 'none';
+          document.getElementById('adminPanel').style.display = 'block';
+          renderAdmin();
+        })
+        .catch(() => DPEDRO.setAdmin(false));
     }
-    // Enter na senha
     document.getElementById('adminPassword')?.addEventListener('keypress', e => {
       if(e.key === 'Enter') doLogin();
     });
   });
+
+  window.doLogout = async function(){
+    try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }); } catch (_) {}
+    DPEDRO.setAdmin(false);
+    window.location.reload();
+  };
 })();
