@@ -2,20 +2,31 @@
 (function(){
   'use strict';
 
-  const ADMIN_PASSWORD = 'dpedro2026'; // Em produção: substituir por Supabase Auth + backend
+  // A palavra-passe nunca é validada no navegador; o backend gere a sessão.
 
   let products = DPEDRO.loadProducts();
 
-  window.doLogin = function(){
-    const pwd = document.getElementById('adminPassword').value;
-    if(pwd === ADMIN_PASSWORD){
+  window.doLogin = async function(){
+    const email = document.getElementById('adminEmail')?.value.trim();
+    const password = document.getElementById('adminPassword')?.value;
+    const error = document.getElementById('loginError');
+    if(!email || !password){ if(error) error.textContent = 'Informe o email e a palavra-passe.'; return; }
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email, password })
+      });
+      const data = await response.json().catch(() => ({}));
+      if(!response.ok) throw new Error(data.error || 'Credenciais inválidas.');
       DPEDRO.setAdmin(true);
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'block';
       renderAdmin();
-      DPEDRO.toast('Login efetuado com sucesso', 'success');
-    } else {
-      document.getElementById('loginError').textContent = '❌ Senha incorreta';
+      DPEDRO.toast('Sessão iniciada com segurança.', 'success');
+    } catch(e) {
+      if(error) error.textContent = e.message || 'Falha de ligação ao servidor.';
     }
   };
 
