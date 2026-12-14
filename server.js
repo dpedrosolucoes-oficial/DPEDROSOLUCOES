@@ -1104,7 +1104,7 @@ app.post('/api/auth/login', loginLimit, async (req, res) => {
     secure: process.env.NODE_ENV === 'production',
     maxAge: 8 * 60 * 60 * 1000,
   });
-  res.json({ ok: true, user: { id: u.id, nome: u.nome, email: u.email, role: u.role }, token });
+  res.json({ ok: true, user: { id: u.id, nome: u.nome, email: u.email, role: u.role } });
 });
 app.post('/api/auth/logout', (req, res) => { res.clearCookie('admin_token'); res.json({ ok: true }); });
 app.get('/api/auth/me', requireAdmin, async (req, res) => {
