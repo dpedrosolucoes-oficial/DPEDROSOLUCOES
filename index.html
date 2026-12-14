@@ -455,6 +455,22 @@ const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
 const esc = s => { const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; };
 const fmtKz = n => 'Kz ' + Number(n||0).toLocaleString('pt-AO');
+const CAMPAIGN_KEY = 'dpedro_campaign_v1';
+function getCampaign(){
+  try { return JSON.parse(localStorage.getItem(CAMPAIGN_KEY) || '{}'); } catch(e) { return {}; }
+}
+function campaignIsActive(){
+  const c = getCampaign(), today = new Date().toISOString().slice(0,10);
+  return c.enabled === true && c.startDate && c.endDate && today >= c.startDate && today <= c.endDate;
+}
+function getProductPricing(p){
+  const regular = Number(p.price || 0);
+  const manual = Number(p.promo || 0);
+  const campaign = campaignIsActive() ? Math.round(regular * 0.85) : 0;
+  const values = [regular, manual > 0 && manual < regular ? manual : regular, campaign > 0 ? campaign : regular];
+  const current = Math.min(...values);
+  return { regular, current, discounted: current < regular, campaign: campaign > 0 && campaign <= manual && campaign < regular };
+}
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const load = k => { try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch{ return null; } };
 const save = (k,v) => localStorage.setItem(k, JSON.stringify(v));
@@ -535,7 +551,7 @@ window.navigate = navigate;
 // ============ RENDER: INÍCIO ============
 function renderInicio(el){
   const publicados = state.products.filter(p=>p.published);
-  const featured = publicados.filter(p=>p.promo && p.promo<p.price).slice(0,4);
+  const featured = publicados.filter(p=>getProductPricing(p).discounted).slice(0,4);
   const anos = 5, clientes = 200 + state.orders.length, prods = publicados.length;
   el.innerHTML = `
     <div class="hero">
@@ -606,14 +622,15 @@ function toggleOfertas(){ showOnlyOffers=!showOnlyOffers; $('#btnOfertas')?.clas
 window.setCategory = setCategory; window.toggleOfertas = toggleOfertas;
 
 function productCardHTML(p){
-  const price = p.promo || p.price;
-  const hasPromo = p.promo && p.promo < p.price;
+  const pricing = getProductPricing(p);
+  const price = pricing.current;
+  const hasPromo = pricing.discounted;
   const inStock = p.stock > 0;
   const catName = CATEGORIES.find(c=>c.id===p.category)?.name || p.category;
   return `<div class="product-card">
     <div class="product-image" onclick="openProduct(${p.id})">
       <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='assets/produtos/1.png'">
-      ${hasPromo?'<span class="product-badge promo">PROMO</span>':''}
+      ${hasPromo?`<span class="product-badge promo">${pricing.campaign?'15% OFF':'PROMO'}</span>`:''}
       ${!inStock?'<span class="product-badge out">ESGOTADO</span>':''}
     </div>
     <div class="product-info">
@@ -638,7 +655,7 @@ function filterProducts(){
     if(!p.published) return false;
     const matchCat = currentCategory==='all' || p.category===currentCategory;
     const matchSearch = p.name.toLowerCase().includes(s) || (p.specs||'').toLowerCase().includes(s) || (p.brand||'').toLowerCase().includes(s);
-    const matchOffer = !showOnlyOffers || (p.promo && p.promo<p.price);
+    const matchOffer = !showOnlyOffers || getProductPricing(p).discounted;
     return matchCat && matchSearch && matchOffer;
   });
   if(sort==='price-asc') list.sort((a,b)=>(a.promo||a.price)-(b.promo||b.price));
@@ -654,8 +671,9 @@ window.filterProducts = filterProducts;
 function openProduct(id){
   const p = state.products.find(x=>x.id===id); if(!p) return;
   detailProduct = p; detailQty = 1;
-  const price = p.promo||p.price;
-  const hasPromo = p.promo && p.promo<p.price;
+  const pricing = getProductPricing(p);
+  const price = pricing.current;
+  const hasPromo = pricing.discounted;
   const inStock = p.stock>0;
   const catName = CATEGORIES.find(c=>c.id===p.category)?.name||p.category;
   $('#productDetail').innerHTML = `
@@ -701,7 +719,7 @@ function changeDetailQty(d){
 function addDetailToCart(){ if(detailProduct){ addToCart(detailProduct.id, detailQty); closeProduct(); } }
 function buyDetailNow(){
   if(!detailProduct) return;
-  const price = detailProduct.promo||detailProduct.price;
+  const price = getProductPricing(detailProduct).current;
   const msg = `*PEDIDO - D.PEDRO*\n\n*Produto:* ${detailProduct.name}\n*Qtd:* ${detailQty}\n*Total:* ${fmtKz(price*detailQty)}`;
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
 }
@@ -715,7 +733,7 @@ window.closeProduct = closeProduct;
 function addToCart(id, qty){
   const p = state.products.find(x=>x.id===id); if(!p) return;
   qty = Math.max(1, parseInt(qty)||1);
-  const price = p.promo||p.price;
+  const price = getProductPricing(p).current;
   const ex = state.cart.find(i=>i.id===id);
   if(ex) ex.qty = Math.min(p.stock, ex.qty+qty);
   else state.cart.push({ id:p.id, name:p.name, price, image:p.image, qty:Math.min(p.stock,qty) });
@@ -784,7 +802,7 @@ function checkoutWhatsApp(){
   const order = finalizar('WhatsApp'); if(!order) return;
   let msg = '*PEDIDO — D.PEDRO SOLUÇÕES*\n\n';
   order.items.forEach(i=>{ msg += `• ${i.name} (x${i.qty}) — ${fmtKz(i.price*i.qty)}\n`; });
-  msg += `\n*TOTAL:* ${fmtKz(order.total)}\n*Ref:* ${order.id}`;
+  msg += `\n*TOTAL DOS PRODUTOS:* ${fmtKz(order.total)}\n*ENTREGA:* A calcular conforme localização do cliente (não incluída).\n*Ref:* ${order.id}`;
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
   toast('Pedido registado! Stock atualizado.');
 }
@@ -792,7 +810,7 @@ function checkoutEmail(){
   const order = finalizar('Email'); if(!order) return;
   let body = 'PEDIDO — D.PEDRO SOLUÇÕES\n\n';
   order.items.forEach(i=>{ body += `${i.name} (x${i.qty}) — ${fmtKz(i.price*i.qty)}\n`; });
-  body += `\nTOTAL: ${fmtKz(order.total)}\nRef: ${order.id}`;
+  body += `\nTOTAL DOS PRODUTOS: ${fmtKz(order.total)}\nENTREGA: A calcular conforme localização do cliente (não incluída).\nRef: ${order.id}`;
   window.location.href = `mailto:dpedroservice@gmail.com?subject=Pedido ${order.id}&body=${encodeURIComponent(body)}`;
   toast('Pedido registado! A abrir email...');
 }
