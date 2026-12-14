@@ -10,7 +10,7 @@ const PRECACHE = [
   './admin.html',
   './404.html',
   './offline.html',
-  './manifest.webmanifest',
+  './manifest.webmanifest.json',
   './assets/css/style.css',
   './assets/js/db.js',
   './assets/js/cart.js',
