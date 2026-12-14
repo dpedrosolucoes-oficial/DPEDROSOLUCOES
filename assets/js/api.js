@@ -27,10 +27,17 @@ const API = (() => {
       ultimoErro = null;
       localStorage.setItem(K.LAST_GOOD, Date.now());
       if (res.status === 204) return null;
-      return await res.json().catch(() => null);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || data.message || 'Pedido não autorizado ou inválido.');
+        err.status = res.status;
+        throw err;
+      }
+      return data;
     } catch (e) {
       clearTimeout(t);
-      backendAtivo = false;
+      // Respostas HTTP (401/403/404/400) confirmam que o backend está acessível.
+      backendAtivo = Boolean(e.status);
       ultimoErro = e.message;
       throw e;
     }
