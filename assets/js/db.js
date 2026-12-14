@@ -26,7 +26,7 @@
     { id:9, name:'Fechadura Eletrónica', category:'acesso', brand:'Samsung', price:120000, promo:105000, stock:0, warranty:'1 ano', image:'https://placehold.co/600x600/2563eb/white?text=Fechadura', specs:'Digital · Senha · Cartão', description:'Fechadura eletrónica multifunção.', published:1 },
     { id:10, name:'Kit Alarme 4 Sensores', category:'seguranca', brand:'Paradox', price:75000, promo:68000, stock:7, warranty:'1 ano', image:'https://placehold.co/600x600/2563eb/white?text=Alarme', specs:'Central + 4 sensores + sirene', description:'Kit de alarme com sensores e sirene.', published:1 },
     { id:11, name:'Notebook Core i5', category:'informatica', brand:'HP', price:450000, promo:null, stock:3, warranty:'1 ano', image:'https://placehold.co/600x600/2563eb/white?text=Notebook', specs:'i5 · 8GB RAM · 256GB SSD', description:'Notebook para trabalho e estudo.', published:1 },
-    { id:12, name:'Cartões de Visita (500un)', category:'grafica', brand:'D.PEDRO', price:25000, promo:20000, stock:50, warranty:'N/A', image:'https://placehold.co/600x600/2563eb/white?text=Cart%C3%B5es', specs:'500 unidades · 4/4 cores', description:'Impressão de cartões de visita.', published:1 }
+    { id:12, name:'Cartões de Visita (500un)', category:'grafica', brand:'D.PEDRO', price:25000, promo:20000, stock:50, warranty:'N/A', image:'https://placehold.co/600x600/2563eb/white?text=Cart%C3%B5es', specs:'500 unidades · 4/4 cores', description:'Impressão de cartões de visita.', published:1 },
     { id:13, sku:'ACAIL-11500L0812', name:'Varão de Construção A500NR 8 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+8mm', specs:'A500NR · 8 mm · 12 m · preço por kg', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'11500L0812', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
     { id:14, sku:'ACAIL-11500L1012', name:'Varão de Construção A500NR 10 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+10mm', specs:'A500NR · 10 mm · 12 m · preço por kg', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'11500L1012', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
     { id:15, sku:'ACAIL-11500L1212', name:'Varão de Construção A500NR 12 mm (12 m)', category:'ferro-aco', brand:'ACAIL', price:1088, promo:null, stock:0, warranty:'A confirmar com fornecedor', image:'https://placehold.co/600x600/475569/white?text=Varao+12mm', specs:'A500NR · 12 mm · 12 m · preço por kg', description:'Produto ACAIL. Preço da tabela recebida em 14/12/2026, com início indicado em 25/05/2026; sujeito a confirmação.', published:0, supplier:'ACAIL Angola', supplierSku:'11500L1212', priceUnit:'KG', priceIncludesVat:false, priceEffectiveFrom:'2026-05-25' },
@@ -67,7 +67,7 @@
   }
   function save(key, data){ localStorage.setItem(key, JSON.stringify(data)); }
 
-  window.DPEDRO = {
+  window.DPEDRO = window.DPEDRO_DB = {
     categories: CATEGORIES,
     productDefaults: PRODUCTS,
     integrationDefaults: INTEGRATIONS,
